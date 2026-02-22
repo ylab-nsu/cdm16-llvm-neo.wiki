@@ -5,7 +5,10 @@
 
 ### Guides
 - [[Installation]]
-- [[Project setup]]
+- [[Compiling and linking]]
+- [[Using C and assembly together]]
+- [[Memory-mapped IO]]
+- [[Interrupt handlers]]
 
 ### Technical docs
 - [[API overview]]
@@ -14,6 +17,6 @@
 
 ### Project docs
 - [Vision](Vision.pdf)
-- [SRS](SRS.pdf)
-- [Risk analysis](https://docs.google.com/spreadsheets/d/14C5dVtiYuzBGIdwOBgyuQfwBqzefXdLDR6Un3dXxf9M/edit?usp=sharing)
+- [Software requirements specification (SRS)](SRS.pdf)
+- [Risk analysis table](https://docs.google.com/spreadsheets/d/14C5dVtiYuzBGIdwOBgyuQfwBqzefXdLDR6Un3dXxf9M/edit?usp=sharing)
 - [[Software architecture document (SAD)|SAD]]
