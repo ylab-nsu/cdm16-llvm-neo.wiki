@@ -11,9 +11,7 @@
 - [[Interrupt handlers]]
 
 ### Technical docs
-- [[API overview]]
 - [[CDM platform API (cdm.h)|CDM-platform-API]]
-- [[CDM cross-assembly (cdm-xasm.inc)|CDM-cross-assembly]]
 
 ### Project docs
 - [Vision](Vision.pdf)
