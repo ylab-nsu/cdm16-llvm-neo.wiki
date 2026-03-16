@@ -6,78 +6,68 @@
 
 ## 1 Goals and limitations
 ### 1.1 Key functional requirements
-- Compilers for C and Rust programming languages
-- Targeting the CDM-16 processor, an unhosted platform
-- Ability of both compilers to produce LLVM bitcode files
-- Ability of the C compiler to produce Cocas object files
+- Compilation of C and Rust programming languages
+- Targeting CDM-16, generation of CDM-16 machine code
+- Output of machine code as object files and assembly code
+- Linking of object files, generation of CDM-16 von Neumann memory images
 
 ### 1.2 Non-functional requirements
-- Ubuntu 24.04 and macOS 26 support
-- Support for C's freestanding environment
-- Support for Rust's `core` crate
+- Abstraction layer over platform features allowing startup, interrupt control and I/O without assembly
+- Support for Ubuntu 24.04 and macOS 26 on the compilation host
+- Support for C's freestanding environment (as specified by [ISO/IEC 9899:2024](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf#page=22))
+- Support for Rust's [`core` crate](https://doc.rust-lang.org/stable/core/index.html), `no_std` environment
 
 ### 1.3 Architectural goals
-- The compilers must use a modular architecture to reuse as much code as possible and reduce maintenance costs.
-- The C compiler (**BUT NOT RUST**) must be able to generate assembly and object files that can be assembled and linked by Cocas.
+- The compilers are based on the existing fork of LLVM with CDM-16 support
+- The compilers must be able to generate assembly code and object files. They must be able to link object files into a memory image.
 - There must be a standard library with an implementation of the C freestanding environment.
 - There must be a library that implements the functions the compiler uses to replace operations not natively supported by the platform, such as integer multiplication and division.
-- Users of the compilers must have a way to access the hardware features of CDM-16, like interrupts, by calling cdm-specific builtin functions.
-- The compilers need to be able to strip out as much unused code as possible because of the tight memory constraints of CDM-16 (only 64K).
+- There must be high-level API for accessing hardware features of CDM-16 without the use of assembly code
 - An automated CI/CD system is required to build and test the compiler for both operating systems and publish distribution artifacts.
 
 ### 1.4 Additional goals
+- The compilers should be able to generate Cocas-compatible object and assembly files. This would make it easy for students to inspect these files with a text editor. This would also make it easier to integrate the compilers with students' existing projects.
+- Generated code should ideally be as small as possible, because CDM-16 can only address 64 kilobytes of memory. It is not a lot for a large project, like an operating system.
 - Any additional tools should be written in Python, because it's used in the existing SDK. They could also be written in C++ or Rust, if they are closely tied to the C and Rust compilers respectively.
 - The distribution artifacts for each compiler should ideally be a single archive and require no setup, other than extraction. This is so that the compilers are easily accessible to students, the intended user base.
 - Compiler source code must be well-structured and easy to understand for students, who will likely maintain it in the future.
 
 ## 2 Goals analysis
 
-### 2.1 Modular architecture
+### 2.1 Assembly language
+The existing LLVM backend already has a Cocas assembly writer, but it needs some work, because the generated code is often invalid.
 
-A common approach to compiler architecture is [three-phase design](https://aosabook.org/en/v1/llvm.html). Its three major components are:
-- Frontend, compiling source language to an intermediate representation
-- Middle-end optimizer, applying target and language independent optimizations
-- Backend, translating optimized intermediate representation to machine code
+Cocas' assembly language is quite limited, as it lacks several important features:
+- file-local labels
+- weak labels and imports
+- label assignments
 
-Implementing these components as weakly coupled modules would allow both C and Rust compilers to share middle-end and backend:
+It is possible to:
+- extend Cocas to support these features
+- implement an instruction parser in the LLVM backend and use the integrated assembly parser with GNU assembly syntax
 
-There are three options for implementing such a modular architecture:
-- Writing the entire system from scratch
-- Adding a CDM-16 backend to GCC
-- Adding a CDM-16 backend to LLVM
+Extending Cocas would require a lot of changes to its codebase. Support would also have to be added in the object file format and the linker.
+Implementing an instruction parser would not require many changes to existing code. If we use the integrated assembly parser, we would obviously need to use the integrated assembler and implement an object writer inside LLVM (see section 2.2)
 
-The first option isn't feasible, because developing the entire three-phase architecture requires a massive amount of time, effort and qualification that we don't have.
+### 2.2 Object file format
+Object file generation is not supported in the existing backend. There are several ways it could be handled:
+- Have the compiler generate Cocas assembly files and invoke Cocas to assemble them into object files.
+- Write object files directly with an object writer integrated into LLVM:
+    - Use the Cocas object format
+    - Use a subset of ELF (relocatable files only)
 
-The last option, working with LLVM, is much more viable compared to working with GCC:
-- Rustc, the Rust compiler, is built on top of LLVM; there is an alternative [GCC backend for Rustc](https://github.com/rust-lang/rust/tree/main/compiler/rustc_codegen_gcc), and even an alternative [Rust compiler using GCC](https://github.com/Rust-GCC/gccrs), but both of these are still in development.
-- LLVM is generally considered more modular and easier to write a backend for.
-- There already is a fork of LLVM with a CDM-16 backend, but it is in a very rough state, needing a refactor and missing a lot of features.
+The first option would make it possible to re-use the existing assembler and linker, but it ties our compiler to Cocas as an external dependency. Writing machine code as a text file first, and having Cocas read it back to produce an object file is also not ideal for performance, especially since Cocas is written in Python. Furthermore, Cocas' proprietary object file format has the same limitations as the assembly language (no weak and file local symbols), which is problematic for LLVM support.
 
-The LLVM fork already has CDM-16 support in Clang, but Rustc has never been worked on to bring in CDM-16 support, so it needs some modifications to integrate it with the backend.
-
-### 2.2 Assembly and object files
-
-The existing LLVM backend already has a Cocas assembly writer, but it needs some work, because the generated code is often invalid. 
-
-Object file generation, however, is not supported in the existing backend. There are two ways it could be handled:
-- Have the C compiler generate Cocas assembly files, and invoke Cocas to assemble them into object files.
-- Implement the Cocas object format in the compiler and write objects directly.
-
-The first option allows us to have no external dependencies, but it requires a lot of effort to re-implement a large part of Cocas, including the assembler, the object writer and the linker.
-The second option makes it possible to re-use the existing assembler and linker, but it ties our compiler to Cocas as an external dependency. Writing machine code as a text file first, and having Cocas read it back to produce an object file is also not ideal for performance, especially since Cocas is written in Python.
-
-It should also be stated that the object and assembly formats used in Cocas are quite limited, and do not support all features our compilers may use, like weak symbols and label assignment.
-An alternative, more feature-complete compilation pipeline that uses common formats, like ELF and GNU assembly syntax, could be provided alongside the Cocas pipeline.
-Adding ELF support to the LLVM backend is much easier than implementing the Cocas format, and makes it possible to use the compiler without Cocas, bypassing its limited feature set and the performance hit from writing and reading back a text file. 
+The second option would allow us to have no external dependencies for object generation and avoid the performance penalty of Cocas. Re-implementing a Cocas object writer in LLVM is a serious undertaking, and the format is still limited. ELF, on the other hand, is the best supported format in LLVM, so there are no issues with format limitations. Adding ELF support would also be comparatively easy, since LLVM already has a generic ELF writer.
 
 If ELF files are used, they also need linker support. There are a few options:
-- Add ELF support to Cocas
+- Add support for a relocatable ELF files to Cocas
 - Write a linker from scratch
-- Add ELF support to LLVM LLD
+- Add CDM support to LLVM LLD
 
 The first two options are very time-consuming. The last option is more viable, because LLD already has generic ELF support.
 
-Users may want to link Cocas object files together with ELF files. There should ideally be a tool to convert Cocas objects to ELF objects (or the other way around).
+Users may want to link Cocas object files together with ELF files. There should ideally be a tool to convert Cocas objects to ELF objects and the other way around.
 
 ### 2.3 Standard library
 
@@ -86,15 +76,22 @@ Users may want to link Cocas object files together with ELF files. There should 
 The standard also requires a subset of `<string.h>` and `memalignment` from `<stdlib.h>` to be available. This means that we need to implement a runtime library with these functions.
 
 We could:
-- Use an existing implementation of libc (e.g. the one from LLVM).
-- Use some other libc implementation.
-- Write our own minimal libc.
+- Use an existing implementation of libc (e.g. the one from LLVM)
+- Use some other libc implementation
+- Write our own minimal libc
 
 A full libc implementation is overkill for our platform because the CPU is quite slow (simulated in Logisim with frequencies of up to 10KHz), there is very little RAM, and there is no OS support (yet). We can't use LLVM's libc because it uses C++, which we do not support. Any other libc implementation would need to be supported in the Cocas target and integrated with our build system, which may be problematic. 
 
 The MOS LLVM fork, which is quite similar to the CDM fork, has its own [libc implementation](https://github.com/llvm-mos/llvm-mos-sdk/tree/6d9998192969293345f0c1d5db67938abe61af92/mos-platform/common/c).
 
-Rust's core crate depends on the memory functions from `<string.h>`. Rust's `compiler-builtins` crate already has definitions for these functions, but they are written in Rust, so their performance would be nonoptimal. These functions could be rewritten in assembly inside `compiler-builtins`, but this would obviously mean code duplication. A separate crate could be used, but this would harm the user experience, requiring them to add a dependency in every project. Alternatively, Rust could use Clang as a linker frontend, and Clang would link the same default libraries as when compiling C code. This approach has the downside of making Rustc depend on Clang.
+Rust's core crate depends on the memory functions from `<string.h>`. There are several ways to satisfy this requirement:
+- Use the existing function in Rust's `compiler-builtins` crate (which is always included into every build)
+- Rewrite the functions in `compiler-builtins` in assembly
+- Link the library used in Clang
+- Provide a separate crate with builtin functions
+- Use Clang as a linker front-end and have it link the standard library automatically
+
+The `<string.h>` functions in `compiler-builtins` are written in Rust, so they have a large memory footprint. Rewriting these functions in assembly in `compiler-builtins` would mean code duplication between the LLVM and Rust codebases. The Clang library could be packaged with Rust, but this would require hacks in Rust's compiler build system. Linking this would still require manual setup from the user, because Rust's build system does not search the compiler install directory for target libraries. The setup could be made easier by packaging a pre-built library into a separate crate. Alternatively, Rust could use Clang as a linker frontend, and Clang would link the same default libraries as when compiling C code. This approach has the downside of making Rustc depend on Clang.
 
 ### 2.4 Compiler-generated builtins
 
@@ -108,7 +105,7 @@ Official targets like AVR put their builtins into this library. Putting our buil
 
 The MOS fork has a separate [library for this](https://github.com/llvm-mos/llvm-mos-sdk/tree/6d9998192969293345f0c1d5db67938abe61af92/mos-platform/common/crt).
 
-The last paragraph of section 2.3 applies to this as well.
+Rust's `compiler-builtins` crate re-implements the builtin functions implemented in `compiler-rt`. Some of these implementations are generic, and some are platform-specific. But notably there are no platform-independent implementations of multiplication and division. So everything said about memory functions in section 2.3 also applies to arithmetic builtins.
 
 ### 2.5 CDM-specific builtins
 
@@ -127,19 +124,10 @@ Most of these directly map to a hardware instruction.
 There are two ways these functions can be implemented in the compilers:
 - As regular functions in a library written in assembly.
 - As macros or inline functions that expand to inline assembly blocks.
-- As intrinsics in LLVM that will expand into appropriate machine instructions.
+- As intrinsics in LLVM that will expand into appropriate machine instructions with corresponding Clang and Rust builtin functions.
 
 Implementing these as regular functions would add a bit of runtime overhead. 
-Inline assembly and intrinsics don't add extra overhead. Inline assembly requires a lot of work to get working in Clang and Rustc.
-Adding LLVM intrinsics requires less effort.
-
-### 2.6 Unused code stripping
-
-Clang has flags that make it put each function and global variable into a separate section. Rustc can also split big sections into multiple smaller ones. Unused sections can then be at link time. This is supported by both Cocas and LLD.
-
-This may still not be enough to fit the tight memory constraints.
-
-In this case link time optimization can be enabled in both Clang and Rustc. It replaces object files with binary LLVM IR files. They are compiled into machine code as a whole by the linker. This is obviously impossible with Cocas as the linker.
+Inline assembly and intrinsics don't add extra overhead. Intrinsics+builtins require a bit more work to implement, but the user code is cleaner with them, since builtin calls look like regular function calls.
 
 ### 2.7 CI/CD
 
@@ -171,25 +159,39 @@ Our toolchain consists of the following primary parts:
 
 The compilation process is described in more detail in section 4.2.
 
-### 3.2 Runtime library and platform API
-Interrupt API is implemented as LLVM intrinsics. Each intrinsic directly maps to an instruction. These intrinsics are accessible in Clang through builtin functions and in Rustc through the functions in the `core::arch` module.
+### 3.2 Runtime library
+All CDM-specific runtime libraries used by Clang are grouped into `cdm-rt`, a separate project in the LLVM repository. 
+All functions in `cdm-rt` are implemented in assembly to ensure maximum performance.
+`cdm-rt` consists of the following parts:
+- `builtins` - implementation of compiler-generated functions (like `__mulhi3`)
+- `crt0` - default interrupt vector table, minimal startup code
+- `c` - implementation of the standard C library functions required in freestanding environments
+
+`cdm-rt` is not used in Rust. The compiler-generated functions (arithmetic and memory operations) are implemented in Rust's `compiler-builtins` crate (also in assembly).
+Rust doesn't include startup code by default when compiling for `no_std` targets, so the interrupt vector has to be defined by the user.
+
+### 3.3 Platform API
+There is a set of functions for controlling interrupts implemented as LLVM intrinsics. Each intrinsic directly maps to an instruction. The intrinsics are made accessible in Clang through builtin functions and in Rustc through the functions in the `core::arch` module.
 
 Naming scheme (`INSTRUCTION` is the name of the instruction, as specified in the ISA):
 |LLVM intrinsic        |Clang builtin              |Rust function                 |
 |----------------------|---------------------------|------------------------------|
 |`llvm.cdm.INSTRUCTION`|`__builtin_cdm_INSTRUCTION`|`core::arch::cdm::INSTRUCTION`|
 
-All CDM-specific libraries are grouped into `cdm-rt`, a separate project in the LLVM repository.
-`cdm-rt` consists of the following parts:
-- `builtins` - implementation of compiler-generated functions (like `__mulhi3`)
-- `crt0` - default interrupt vector table, minimal startup code
-- `c` - implementation of the standard C library functions required in freestanding environments
+There are some standard CDM-specific headers included in the Clang distribution:
+- `<cdm/interrupt.h>` - wrappers around Clang interrupt builtins with simpler names and macros for defining interrupt handlers
+- `<cdm/mmio.h>` - macros for defining memory-mapped registers (not available in `cdm-cocas`, see section 4.1)
+- `<cdm/ivt.h>` - macros for defining a custom interrupt vector table (not available in `cdm-cocas`, see section 4.1)
 
-All functions in `cdm-rt` are implemented in assembly to ensure maximum performance.
+Analogously, there is a Rust crate called `cdm-rs`, or just `cdm`, providing access to CDM-16 platform features: 
+- simplified interrupt control API
+- utilities for defining memory-mapped registers
+- utilities for defining the interrupt vector table (IVT)
+- an implementation of `critical-section` (optional Cargo feature)
+- a panic handler (optional Cargo feature)
+- a linker script required for placing the IVT and MMIO registers at the correct memory locations
 
-Rustc links these libraries indirectly, by using Clang as its linker.
-
-### 3.3 Build system
+### 3.4 Build system
 Our projects use the existing build systems from LLVM (based on CMake) and Rust (custom Rust build scripts).
 
 `cdm-rt` is built as a part of LLVM. It is first compiled into ELF files for the `cdm` target (see section 4.1) and then converted into Cocas object files for the `cdm-cocas` target with `llvm-objcopy`. 
@@ -197,7 +199,7 @@ This is done so that Cocas is not required for building the compiler itself.
 
 Both compilers are built in the cloud using GitHub Actions. Releases are made automatically when a Git tag is created.
 
-### 3.4 Testing system
+### 3.5 Testing system
 Our testing system consists of two parts:
 - assembly-based codegen tests
 - end-to-end integration tests
@@ -226,30 +228,34 @@ Clang allows targets to customize any part of the toolchain, including the assem
 - `cdm-cocas` driver implements abstract interfaces for Cocas as both the linker and the assembler and forbids direct source-to-object compilation
 - `cdm` driver implements an interface for LLD but does not implement an interface for an assembler and instead allows direct compilation to object files
 
-Unlike Clang, Rustc does not allow such customization. The only thing that can be swapped is the linker. Rustc's `cdm_none` target uses Clang as its linker to link the same default libraries as when compiling C code.
+Unlike Clang, Rustc does not allow such customization. The only thing that can be swapped is the linker. Rustc's `cdm_none` target also uses LLVM LLD as its linker.
 
 The compilation steps for Rustc and Clang (both targets) shown on the image below.
 
 ![compilation steps](compilation_steps.svg)
 
 ## 5 Platform
-- OS/Arch (any of the following): 
+- Host OS/Arch (any of the following): 
     - Ubuntu 24.04/x86\_64
     - macOS 26/aarch64
-- Dependencies: 
+- Target OS/Arch:
+    - bare metal/CDM-16
+- Host runtime dependencies: 
     - `cdm-devkit` 0.2.3 or later (`cdm-cocas` target only)-
     - Clang CDM-16 (for Rust)
+- Target runtime dependencies:
+    - none
 - Languages: 
     - C++ (LLVM) 
     - Rust (Rust toolchain)
     - Python (Cocas, testing system)
-- Build dependencies: 
+- Compiler build dependencies: 
     - Clang 17 or later 
     - CMake 3.28.3 or later 
     - Ninja 1.11.1 or later 
     - Python 3.10 or later 
     - Rust 1.89 or later (can be auto-downloaded)
-- Test dependencies: 
+- Compiler test dependencies: 
     - GNU Make 3.81 or later 
     - `cdm-devkit` 0.2.3 or later 
     - Python 3.10 or later
