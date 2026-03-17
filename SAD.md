@@ -50,7 +50,8 @@ Extending Cocas would require a lot of changes to its codebase. Support would al
 Implementing an instruction parser would not require many changes to existing code. If we use the integrated assembly parser, we would obviously need to use the integrated assembler and implement an object writer inside LLVM (see section 2.2)
 
 ### 2.2 Object file format
-Object file generation is not supported in the existing backend. There are several ways it could be handled:
+The existing backend only supports generation of Cocas assembly files, but not objects files. 
+There are several ways object generation could be handled:
 - Have the compiler generate Cocas assembly files and invoke Cocas to assemble them into object files.
 - Write object files directly with an object writer integrated into LLVM:
     - Use the Cocas object format
@@ -80,7 +81,7 @@ We could:
 - Use some other libc implementation
 - Write our own minimal libc
 
-A full libc implementation is overkill for our platform because the CPU is quite slow (simulated in Logisim with frequencies of up to 10KHz), there is very little RAM, and there is no OS support (yet). We can't use LLVM's libc because it uses C++, which we do not support. Any other libc implementation would need to be supported in the Cocas target and integrated with our build system, which may be problematic. 
+A full libc implementation is overkill for our platform because the CPU is quite slow (simulated in Logisim with frequencies of up to 10KHz), there is very little RAM (only 64K), and there is no OS support (yet). We can't use LLVM's libc because it uses C++, which we do not support. Any other libc implementation would need to be supported in the Cocas target and integrated with our build system, which may be problematic. 
 
 The MOS LLVM fork, which is quite similar to the CDM fork, has its own [libc implementation](https://github.com/llvm-mos/llvm-mos-sdk/tree/6d9998192969293345f0c1d5db67938abe61af92/mos-platform/common/c).
 
@@ -101,7 +102,7 @@ These functions could be:
 - Made a part of the builtin LLVM library, `compiler-rt`.
 - Put into a separate library.
 
-Official targets like AVR put their builtins into this library. Putting our builtins in `compiler-rt` is problematic because of the need to support the Cocas target that requires special build logic.
+Official targets like AVR put their builtins into `compiler-rt`. Putting our builtins in `compiler-rt` is problematic because of the need to support the Cocas target that requires special build logic.
 
 The MOS fork has a separate [library for this](https://github.com/llvm-mos/llvm-mos-sdk/tree/6d9998192969293345f0c1d5db67938abe61af92/mos-platform/common/crt).
 
@@ -168,7 +169,7 @@ All functions in `cdm-rt` are implemented in assembly to ensure maximum performa
 - `c` - implementation of the standard C library functions required in freestanding environments
 
 `cdm-rt` is not used in Rust. The compiler-generated functions (arithmetic and memory operations) are implemented in Rust's `compiler-builtins` crate (also in assembly).
-Rust doesn't include startup code by default when compiling for `no_std` targets, so the interrupt vector has to be defined by the user.
+Rust doesn't include startup code by default when compiling for `no_std` targets, so the interrupt vector table has to be defined by the user.
 
 ### 3.3 Platform API
 There is a set of functions for controlling interrupts implemented as LLVM intrinsics. Each intrinsic directly maps to an instruction. The intrinsics are made accessible in Clang through builtin functions and in Rustc through the functions in the `core::arch` module.
