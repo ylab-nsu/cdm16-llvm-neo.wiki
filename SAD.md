@@ -181,16 +181,14 @@ Naming scheme (`INSTRUCTION` is the name of the instruction, as specified in the
 
 There are some standard CDM-specific headers included in the Clang distribution:
 - `<cdm/interrupt.h>` - wrappers around Clang interrupt builtins with simpler names and macros for defining interrupt handlers
-- `<cdm/mmio.h>` - macros for defining memory-mapped registers (not available in `cdm-cocas`, see section 4.1)
 - `<cdm/ivt.h>` - macros for defining a custom interrupt vector table (not available in `cdm-cocas`, see section 4.1)
 
 Analogously, there is a Rust crate called `cdm-rs`, or just `cdm`, providing access to CDM-16 platform features: 
 - simplified interrupt control API
-- utilities for defining memory-mapped registers
 - utilities for defining the interrupt vector table (IVT)
 - an implementation of `critical-section` (optional Cargo feature)
 - a panic handler (optional Cargo feature)
-- a linker script required for placing the IVT and MMIO registers at the correct memory locations
+- a linker script required for placing the IVT at the correct memory location
 
 ### 3.4 Build system
 Our projects use the existing build systems from LLVM (based on CMake) and Rust (custom Rust build scripts).
