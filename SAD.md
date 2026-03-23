@@ -172,23 +172,20 @@ All functions in `cdm-rt` are implemented in assembly to ensure maximum performa
 Rust doesn't include startup code by default when compiling for `no_std` targets, so the interrupt vector table has to be defined by the user.
 
 ### 3.3 Platform API
-There is a set of functions for controlling interrupts implemented as LLVM intrinsics. Each intrinsic directly maps to an instruction. The intrinsics are made accessible in Clang through builtin functions and in Rustc through the functions in the `core::arch` module.
-
-Naming scheme (`INSTRUCTION` is the name of the instruction, as specified in the ISA):
-|LLVM intrinsic        |Clang builtin              |Rust function                 |
-|----------------------|---------------------------|------------------------------|
-|`llvm.cdm.INSTRUCTION`|`__builtin_cdm_INSTRUCTION`|`core::arch::cdm::INSTRUCTION`|
-
-There are some standard CDM-specific headers included in the Clang distribution:
-- `<cdm/interrupt.h>` - wrappers around Clang interrupt builtins with simpler names and macros for defining interrupt handlers
+There is a set of standard CDM-specific headers included in the Clang distribution:
+- `<cdm/platform.h>` - interrupt and processor status control macros
 - `<cdm/ivt.h>` - macros for defining a custom interrupt vector table (not available in `cdm-cocas`, see section 4.1)
 
-Analogously, there is a Rust crate called `cdm-rs`, or just `cdm`, providing access to CDM-16 platform features: 
-- simplified interrupt control API
-- utilities for defining the interrupt vector table (IVT)
-- an implementation of `critical-section` (optional Cargo feature)
-- a panic handler (optional Cargo feature)
-- a linker script required for placing the IVT at the correct memory location
+Analogously, there is a set of Rust crates called `cdm-rs`, providing access to CDM-16 platform features: 
+- `cdm`
+    - interrupt and processor status control API
+    - an implementation of `critical-section` (optional Cargo feature)
+    - a panic handler (optional Cargo feature)
+- `cdm-rt`
+    - minimal startup code
+    - default exception handlers
+    - utilities for defining the interrupt vector table (IVT)
+    - a linker script required for placing the IVT at the correct memory location
 
 ### 3.4 Build system
 Our projects use the existing build systems from LLVM (based on CMake) and Rust (custom Rust build scripts).
