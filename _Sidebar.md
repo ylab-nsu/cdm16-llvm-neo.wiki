@@ -10,8 +10,11 @@
 - [[Memory-mapped IO]]
 - [[Interrupt handlers]]
 
-### Technical docs
-- [[CDM platform API (cdm.h)|CDM-platform-API]]
+### Platform API reference
+- [[<cdm/execution.h> - program execution|execution.h-header]]
+- [[<cdm/register.h> - special registers|register.h-header]]
+- [[<cdm/interrupt.h> - interrupt control|interrupt.h-header]]
+- [[<cdm/ivt.h> - IVT definition|ivt.h-header]]
 
 ### Project docs
 - [Vision](Vision.pdf)
