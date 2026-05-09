@@ -29,6 +29,8 @@ Lowered into `wait` processor instruction.
 ## `int_trigger()` macro
 ```c
 #define int_trigger(vector)
+
+int_trigger(5);
 ```
 Triggers a software interrupt with the specified vector. \
 Interrupt vector must be a compile-time integer constant in the range \[0; 63\]. \
