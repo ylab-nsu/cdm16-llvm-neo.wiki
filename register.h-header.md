@@ -27,7 +27,7 @@ Variants:
 
 ## `ldps()` function
 ```c
-psr_t ldps();
+psr_t ldps(void);
 ```
 Gets the current value of the status register (`PSR`). \
 Lowered into `ldps $rd` processor instruction.
@@ -41,21 +41,21 @@ Lowered into `stps $rd` processor instruction.
 
 ## `ldpc()` function
 ```c
-void *ldpc();
+void *ldpc(void);
 ```
 Gets the value of the program counter register (`PC`). \
 Lowered into `ldpc $rd` processor instruction.
 
 ## `ldsp()` function
 ```c
-void *ldsp();
+void *ldsp(void);
 ```
 Gets the value of the stack pointer register (`SP`). \
 Lowered into `ldsp $rd` processor instruction.
 
 ## `ldfp()` function
 ```c
-void *ldfp();
+void *ldfp(void);
 ```
 Gets the value of the frame pointer register (`FP`). \
 Lowered into `move fp, $rd` processor instruction.
