@@ -2,7 +2,7 @@
 #include <cdm/execution.h>
 ```
 
-Functions for controlling program execution
+Functions for controlling program execution.
 
 ## `halt()` function
 ```c
