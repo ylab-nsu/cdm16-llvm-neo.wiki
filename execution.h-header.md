@@ -4,16 +4,14 @@
 
 Functions for controlling program execution
 
-## Definitions
-
-### halt()
+## `halt()` function
 ```c
 __attribute__((noreturn)) void halt();
 ```
 Halts the processor until a hard reset is performed.\
 Does not return. Lowered into `halt` processor instruction.
 
-### reset()
+## `reset()` function
 ```c
 __attribute__((noreturn)) void reset();
 ```
