@@ -173,8 +173,10 @@ Rust doesn't include startup code by default when compiling for `no_std` targets
 
 ### 3.3 Platform API
 There is a set of standard CDM-specific headers included in the Clang distribution:
-- `<cdm/platform.h>` - interrupt and processor status control macros
-- `<cdm/ivt.h>` - macros for defining a custom interrupt vector table (not available in `cdm-cocas`, see section 4.1)
+- `<cdm/execution.h>` - processor execution control functions
+- `<cdm/register.h>` - special registers access functions
+- `<cdm/interrupt.h>` - interrupt control functions
+- `<cdm/ivt.h>` - macros for defining interrupt handler functions
 
 Analogously, there is a set of Rust crates called `cdm-rs`, providing access to CDM-16 platform features: 
 - `cdm`
