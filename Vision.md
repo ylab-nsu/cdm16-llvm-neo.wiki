@@ -1,8 +1,8 @@
 ## Authors
-- Andrey Eliseev ([@aelsi2](https://github.com/aelsi2), a.eliseev2@g.nsu.ru) — core backend, no-cocas target, rust
-- Matvey Zenin ([@proletcultist](https://github.com/proletcultist), m.zenin1@g.nsu.ru) — core backend, cocas target, cdm-rt
-- Alexander Volk ([@sxrose](https://github.com/sxrose), a.volk@g.nsu.ru) — core backend, optimization, CI/CD
-- Stepan Kuchenkov ([@netscapenav](https://github.com/netscapenav), s.kuchenkov@g.nsu.ru) — cocas asm streamer, cdm-rt builtins
+- Andrey Eliseev ([@aelsi2](https://github.com/aelsi2), a.eliseev2@g.nsu.ru)
+- Matvey Zenin ([@proletcultist](https://github.com/proletcultist), m.zenin1@g.nsu.ru)
+- Alexander Volk ([@sxrose](https://github.com/sxrose), a.volk@g.nsu.ru)
+- Stepan Kuchenkov ([@netscapenav](https://github.com/netscapenav), s.kuchenkov@g.nsu.ru)
 
 ## 1 Problem introduction
 CdM is a family of ISAs and their implementations used for educational purposes. These
