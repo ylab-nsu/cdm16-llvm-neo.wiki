@@ -17,7 +17,7 @@
 - [[<cdm/ivt.h> - IVT definition|ivt.h-header]]
 
 ### Project docs
-- [Vision](Vision.pdf)
+- [Vision](https://github.com/ylab-nsu/cdm16-llvm-neo/wiki/Vision)
 - [Software requirements specification (SRS)](SRS.pdf)
 - [Risk analysis table](https://docs.google.com/spreadsheets/d/14C5dVtiYuzBGIdwOBgyuQfwBqzefXdLDR6Un3dXxf9M/edit?usp=sharing)
 - [[Software architecture document (SAD)|SAD]]
