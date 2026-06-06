@@ -47,7 +47,7 @@ INTERRUPT_VECTORS(
 ```
 
 > [!NOTE] 
-> Only supported on the `cdm-unknown-unknown-unknown` target.
+> Only supported on the `cdm` target.
 
 Defines one or more application specific interrupts in the IVT. 
 
