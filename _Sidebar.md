@@ -1,10 +1,13 @@
 ### Overview
 - [[Home]]
-- [[Quick start]]
-- [[CDM targets]]
+- [[LLVM targets]]
+- [[Memory models]]
+- [[ISA extensions]]
+- [[Standard library]]
 
 ### Guides
-- [[Installation]]
+- [[Quick start]]
+- [[Manual installation]]
 - [[Compiling and linking]]
 - [[Using C and assembly together]]
 - [[Memory-mapped IO]]
