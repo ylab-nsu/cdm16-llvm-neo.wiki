@@ -13,12 +13,12 @@ An object file conversion tool is planned, but is not implemented yet.
 By default, when `--target=` is not passed to Clang, `cdm-cocas` is used.
 
 # 2 ELF-based target
-The `cdm` target is more feature-rich compared to `cdm-cocas`, but is not compatible with existing Cocas code. It is recommended for new projects.
-
 Usage:
 ```sh
 clang-cdm --target=cdm # ...
 ```
+
+The `cdm` target is more feature-rich compared to `cdm-cocas`, but is not compatible with existing Cocas code. It is recommended for new projects.
 
 ## 2.1 Linker output format
 By default, the C compiler produces an ELF object file as its final output. An ELF file needs to be converted to a hex text-based format before it can be used as a RAM/ROM image in Logisim. 
@@ -86,12 +86,12 @@ If you want to use a custom name for a section, you'll need to specify its attri
 See the [GNU docs for `.section`](https://ftp.gnu.org/old-gnu/Manuals/gas-2.9.1/html_chapter/as_7.html#SEC119) (ELF targets).
 
 # 3 Cocas-based target
-The `cdm-cocas` target is intended for drop-in usage with existing Cocas-based projects. It is quite limited compared to the `cdm` target.
-
 Usage:
 ```sh
 clang-cdm --target=cdm-cocas # ...
 ```
+
+The `cdm-cocas` target is intended for drop-in usage with existing Cocas-based projects. It is quite limited compared to the `cdm` target.
 
 ## 3.1 Cocas location
 The compilation driver needs to locate Cocas to use it when generating an object file (with `-c`) or linking an executable (without `-c` or `-S`).
