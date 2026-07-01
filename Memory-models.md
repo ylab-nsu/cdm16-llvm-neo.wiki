@@ -19,8 +19,7 @@ It is possible to detect the memory model being used at compile time by checking
 and [`__HARVARD__`](https://github.com/ylab-nsu/cdm16-llvm-neo/wiki/Common-API-definitions#__harvard__-macro) preprocessor definitions.
 
 > [!NOTE]
-> Due to the limitations of Cocas, `-mmem-model=` is not supported with `--target=cdm-cocas` (see [[LLVM targets]]). <br>
-> von Neumann memory model is always used.
+> Due to the limitations of Cocas, `-mmem-model=harvard` is not supported with `--target=cdm-cocas` (see [[LLVM targets]]). <br>
 
 # 2 von Neumann memory model
 Usage:
