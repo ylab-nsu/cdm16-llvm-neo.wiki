@@ -7,10 +7,11 @@ The C compiler recognizes two CDM-16 target triples. They differ in the programs
 | `cdm`               | `cdm-unknown-unknown-unknown` | Built-in LLVM assembler | LLVM LLD | GNU/AT&T        | ELF (32-bit)            |
 | `cdm-cocas`         | `cdm-unknown-unknown-cocas`   | Cocas                   | Cocas    | Cocas syntax    | Cocas text-based format |
 
-The two targets use incompatible assembly and object formats. This means that assembly code and libraries made for different targets cannot be used in the same project.
-An object file conversion tool is planned, but is not implemented yet.
-
 By default, when `--target=` is not passed to Clang, `cdm-cocas` is used.
+
+> [!NOTE]
+> The two targets use incompatible assembly and object formats. This means that assembly code and libraries made for different targets cannot be used in the same project.
+> An object file conversion tool is planned, but is not implemented yet.
 
 # 2 ELF-based target
 Usage:
