@@ -1,5 +1,5 @@
 The CDM-16 LLVM backend supports some optional architecture extensions with extra features not available in the base ISA:
-- `cdm16m` - hardware multiplication and division ([see docs](https://github.com/CrocoZaka/CdM-16_mul_div_extension/blob/master/docs/CdM-16%20Instruction%20set%20specifications.pdf))
+- `cdm16m` - hardware multiplication and division ([see docs](https://raw.githubusercontent.com/CrocoZaka/CdM-16_mul_div_extension/refs/heads/master/docs/CdM-16%20Instruction%20set%20specifications.pdf))
 - `cdm16e` - MMU, user/kernel mode, atomic exchange ([see docs](https://github.com/cdm-processors/cdm-devkit/blob/master/docs/cdm16e/cdm16e-overview.md))
 
 > [!NOTE]
