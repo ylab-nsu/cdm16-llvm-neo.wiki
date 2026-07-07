@@ -1,10 +1,10 @@
 # 1 Introduction
 The CDM-16 processor supports two memory models: [von Neumann](https://en.wikipedia.org/wiki/Von_Neumann_architecture) and [Harvard](https://en.wikipedia.org/wiki/Harvard_architecture).
 
-- In von Neumann mode, program code and data are located in a single address space.
-- In Harvard mode, there are separate memory address spaces for program code and data. Program memory is read-only, and is accessed by the processor during the fetch phase to read the next instruction or with special instructions (`lcw`, `lcb`, `lcsb`) to read constants at arbitrary addresses.
+- In von Neumann mode, program code and data are located in one address space.
+- In Harvard mode, there are separate memory address spaces for program code and data. Program memory is read-only, and is only accessed by the processor during the fetch phase to read the next instruction or with special instructions (`lcw`, `lcb`, `lcsb`) to read constants at arbitrary addresses.
 
-The `cdm` target has support for both memory models. The choice of the memory model is controlled with the `-mmem-model=` option.
+The `cdm` LLVM target has support for both memory models. You can choose the memory model with the `-mmem-model=` option.
 It accepts one of the following values:
 
 | Long form    | Short form | Description              |
@@ -12,8 +12,8 @@ It accepts one of the following values:
 | `vonNeumann` | `vn`       | von Neumann memory model |
 | `harvard`    | `hv`       | Harvard memory model     |
 
-This option does not affect codegen in any way. The only things it changes are the version of `crt0.o` linked with the final executable and the linker script (see [[Standard library]]).
-The default memory model used when no `-mmem-model=` option is specified is von Neumann.
+This option does not affect codegen in any way. It only changes the version of `crt0.o` linked with the final executable and the linker script (see [[Standard library]]).
+The default memory model is von Neumann (used when `-mmem-model=` is not specified).
 
 It is possible to detect the memory model being used at compile time by checking the presence of the [`__VON_NEUMANN__`](https://github.com/ylab-nsu/cdm16-llvm-neo/wiki/Common-API-definitions#__von_neumann__-macro)
 and [`__HARVARD__`](https://github.com/ylab-nsu/cdm16-llvm-neo/wiki/Common-API-definitions#__harvard__-macro) preprocessor definitions.
