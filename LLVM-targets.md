@@ -98,10 +98,10 @@ The `cdm-cocas` target is intended for drop-in usage with existing Cocas-based p
 The compilation driver needs to locate Cocas to use it when generating an object file (with `-c`) or linking an executable (without `-c` or `-S`).
 
 It looks in the following places (in this order):
-- the file specified in the `COCAS` environment variable
-- `cocas` file in toolchain binary directory
-- `cocas` file in `PATH`
-- `cocas` file in the working directory
+- `COCAS` environment variable
+- `cocas` in toolchain binary directory
+- `cocas` in `PATH`
+- `cocas` in the working directory
 
 The install script handles `cocas` setup automatically.
 
