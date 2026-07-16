@@ -34,7 +34,7 @@ It supports the following headers:
 > By default, the compiler generates calls to `memcpy`, `memmove` and `memset`. If you disable `libc`, you'll have to implement these functions yourself.
 
 # 3 `crt0`
-This library provides an interrupt vector table with a default reset vector and exception handlers.
+This library provides an interrupt vector table with a default reset vector and exception handlers. Unlike other libraries, it is a plain object file, because it needs to be linked unconditionally.
 
 The startup vector initializes the stack pointer (`SP`) and the frame pointer (`FP`) registers. When using `-mmem-model=harvard`, it also copies `.data` from program memory into RAM and zeroes out `.bss` (see [[Memory models]]). It then pass control over to [`main`](./Common-API-definitions#main-function), which has to be defined for the program to be linked successfully.
 
@@ -47,7 +47,7 @@ You can add application-specific interrupt handlers using the [`INTERRUPT_VECTOR
 > If you want to use interrupts in a Cocas-based project, you must define a custom IVT in assembly with `asect 0` and disable `crt0` with `-nostartfiles`.
 
 # 4 `cdm-builtins`
-The builtins library provides functions that implement various operations that cannot be implemented as native hardware instructions. Calls to these functions are emitted by the compiler. You can disable `cdm-builtins` to provide your own (e.g. hardware accelerated) implementations.
+The builtins library provides functions that implement various operations that cannot be implemented as native hardware instructions. Calls to these functions are emitted by the compiler. You can disable `cdm-builtins` to provide your own implementations (for example, you can use some kind of hardware acceleration).
 
 Currently, `cdm-builtins` provides:
 - `__mulhi3`, `__mulsi3`, `__muldi3` - multiplication (16, 32, 64-bit)
