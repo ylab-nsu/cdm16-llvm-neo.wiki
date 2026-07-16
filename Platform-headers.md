@@ -4,4 +4,5 @@ The toolchain includes a set of standard CDM-specific headers:
 - `<cdm/interrupt.h>` ([API reference](interrupt.h-header)) - interrupt control functions (enable, disable, wait)
 - `<cdm/ivt.h>` ([API reference](ivt.h-header)) - IVT helpers (`ISR` specifier, IVT definition macro)
 
-These headers do not require any libraries, as they only contain preprocessor definitions and `inline` functions.
+> [!NOTE]
+> These headers do not require any libraries, as they only contain preprocessor definitions and `inline` functions.
