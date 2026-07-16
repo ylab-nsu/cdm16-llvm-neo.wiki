@@ -1,10 +1,10 @@
-# Authors
+## Authors
 - Andrey Eliseev ([@aelsi2](https://github.com/aelsi2), a.eliseev2@g.nsu.ru)
 - Matvey Zenin ([@proletcultist](https://github.com/proletcultist), m.zenin1@g.nsu.ru)
 - Alexander Volk ([@sxrose](https://github.com/sxrose), a.volk@g.nsu.ru)
 - Stepan Kuchenkov ([@netscapenav](https://github.com/netscapenav), s.kuchenkov@g.nsu.ru)
 
-# 1 Problem introduction
+## 1 Problem introduction
 CdM is a family of ISAs and their implementations used for educational purposes. These
 virtual processors and the surrounding ecosystem is in active use in the “Digital Platforms”
 course at NSU Faculty of Information Technologies (FIT). The ecosystem has seen many
@@ -19,7 +19,7 @@ hard-to-work-with testing system, and uncovered cases in existing tests.
 We think this project is a great opportunity to take the current back-end to the next level
 of maturity.
 
-# 2 Goals
+## 2 Goals
 The first goal for the project is to compile and run Rust programming language
 programs on CdM-16. We take on this challenge for it to serve as a *benchmark* for back-end’s
 versatility and correctness. The second goal is to make the existing C compiler work out of the box without any workarounds.
