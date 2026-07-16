@@ -16,7 +16,7 @@ These can be fully or partially disabled with Clang linker options:
     - `-l:crt0-harvard.o` - `cdm` target, Harvard version
 
 # 2 `libc`
-The C standard library implementation for CDM-16 is a conforming *freestanding* implementation, as defined in [ISO/IEC 9899:2024 (C23), section 4.7](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf#page=22).
+The included implementation of the C standard library is a conforming *freestanding* implementation, as defined in [ISO/IEC 9899:2024 (C23), section 4.7](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf#page=22).
 
 It supports the following headers:
 - all declarations: `<float.h>`, `<iso646.h>`, `<limits.h>`, `<stdalign.h>`, `<stdarg.h>` `<stdbit.h>`, `<stdbool.h>`
