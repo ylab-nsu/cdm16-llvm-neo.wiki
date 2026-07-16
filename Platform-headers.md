@@ -5,3 +5,6 @@ The toolchain includes a set of standard CDM-specific headers:
 - `<cdm/ivt.h>` ([API reference](ivt.h-header)) - IVT helpers (`ISR` specifier, IVT definition macro)
 
 These headers do not require any libraries, as they only contain preprocessor definitions and `inline` functions.
+
+> [!NOTE]
+> Some of the features provided by these headers are not supported when targeting `cdm-cocas`. Check notes for individual definitions in the API reference.
