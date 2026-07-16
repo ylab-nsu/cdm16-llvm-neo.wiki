@@ -4,6 +4,7 @@
 - [[Memory models]]
 - [[ISA extensions]]
 - [[Standard library]]
+- [[Platform headers]]
 
 ### Guides
 - [[Quick start]]
