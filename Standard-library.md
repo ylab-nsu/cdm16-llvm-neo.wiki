@@ -1,0 +1,64 @@
+# 1 Introduction
+The toolchain comes with `cdm-rt`, a set of standard libraries linked with each executable by default:
+- `libc` - standard C library functions, [freestanding subset](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf#page=22)
+- `crt0` - default interrupt vector table (IVT), startup code
+- `cdm-builtins` - software implementations of common operations with no hardware support
+
+These can be fully or partially disabled with Clang linker options:
+- `-nostdlib` - disable ALL implicitly linked libraries
+- `-nodefaultlibs` - disable `libc` and `cdm-builtins`, but keep `crt0`
+- `-nostartfiles` - disable `crt0`
+- `-lc` - explicitly enable `libc`
+- `-lclang_rt.cdm-builtins` - explicitly enable `cdm-builtins`
+- explicitly enable `crt0` (different for each [LLVM target](./LLVM-targets) and [memory model](./Memory-models):
+    - `-l:crt0.o` - `cdm-cocas` target
+    - `-l:crt0-vonNeumann.o` - `cdm` target, von Neumann version
+    - `-l:crt0-harvard.o` - `cdm` target, Harvard version
+
+# 2 `libc`
+The standard C library implementation for CDM-16 is a conforming *freestanding* implementation, as defined in [ISO/IEC 9899:2024 (C23), section 4.7](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf#page=22).
+
+It supports the following headers:
+- all declarations: `<float.h>`, `<iso646.h>`, `<limits.h>`, `<stdalign.h>`, `<stdarg.h>` `<stdbit.h>`, `<stdbool.h>`
+`<stddef.h>`, `<stdint.h>`, `<stdnoreturn.h>`
+- all declarations with exceptions: `<string.h>`
+    - unsupported functions: `strcoll`, `strdup`, `strerror`, `strndup`, `strtok`, `strxfrm`
+- select declarations: `<stdlib.h>`
+    - supported functions: `memalignment`
+
+> [!NOTE]
+> - Despite `<float.h>` being in this list, floating point arithmetic is **NOT** supported yet.
+> - Heap allocation (`malloc` from `<stdlib.h>`) is **NOT** supported.
+
+> [!WARNING]
+> By default, the compiler generates calls to `memcpy`, `memmove` and `memset`. If you disable `libc`, you'll have to implement these functions yourself.
+
+# 3 `crt0`
+This library provides an interrupt vector table with a default reset vector and exception handlers.
+
+The startup vector initializes the stack pointer (`SP`) and the frame pointer (`FP`) registers. When using `-mmem-model=harvard`, it also copies `.data` from program memory into RAM and zeroes out `.bss` (see [[Memory models]]). It then pass control over to [`main`](./Common-API-definitions#main-function), which has to be defined for the program to be linked successfully.
+
+The default exception handler functions put a code into `r0` and halt the processor. This behavior can be overridden when compiling for the `cdm` target. For more info, see [the API reference](Common-API-definitions#exception-handler-functions).
+
+You can add application-specific interrupt handlers using the [`INTERRUPT_VECTORS`](ivt.h-header#interrupt_vectors-macro) macro when compiling with `--target=cdm`.
+
+> [!NOTE]
+> Due to limitations of Cocas, it not possible to partially overwrite the IVT (i.e. add custom interrupt handlers or replace the default exception handlers) when targeting `cdm-cocas`.
+> If you want to use interrupts in a Cocas-based project, you must define a custom IVT in assembly with `asect 0` and disable `crt0` with `-nostartfiles`.
+
+# 4 `cdm-builtins`
+The builtins library provides functions that implement various operations that cannot be implemented as native hardware instructions. Calls to these functions are emitted by the compiler. You can disable `cdm-builtins` to provide your own (e.g. hardware accelerated) implementations.
+
+Currently, `cdm-builtins` provides:
+- `__mulhi3`, `__mulsi3`, `__muldi3` - multiplication (16, 32, 64-bit)
+- `__mulosi4` - 32-bit multiplication with overflow check
+- `__divhi3`, `__divsi3`, `__divdi3` - signed division (16, 32, 64-bit)
+- `__udivhi3`, `__udivsi3`, `__udivdi3` - unsigned division (16, 32, 64-bit)
+- `__modhi3`, `__modsi3`, `__moddi3` - signed remainder (16, 32, 64-bit)
+- `__umodhi3`, `__umodsi3`, `__umoddi3` - unsigned remainder (16, 32, 64-bit)
+- `__adddi3`, `__subdi3`, `__negdi2` - 64-bit addition, subtraction and arithmetic negation
+
+These functions have the same semantics and signatures as in GCC's `libgcc` and LLVM's `compiler-rt`. See [the GCC docs](https://gcc.gnu.org/onlinedocs/gccint/Integer-library-routines.html) for more info.
+
+> [!TIP]
+> Do not use these functions directly in C. Use the operators built into the language.
