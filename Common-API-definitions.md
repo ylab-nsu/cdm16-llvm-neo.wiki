@@ -54,6 +54,9 @@ __attribute__((noreturn)) void _invalid_inst(void);        // 0xDED3
 __attribute__((noreturn)) void _double_fault(void);        // 0xDED4
 ```
 
+> [!NOTE] 
+> Only supported on the `cdm` target.
+
 These functions are called when a hardware exception is triggered. 
 
 Default behavior: `0xDEDX` is loaded into `r0` (where X is the exception number) and the processor is halted.
