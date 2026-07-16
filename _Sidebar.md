@@ -24,5 +24,5 @@
 ### Project docs (2026)
 - [Vision](https://github.com/ylab-nsu/cdm16-llvm-neo/wiki/Vision)
 - [Software requirements specification (SRS)](SRS.pdf)
-- [Risk analysis table](https://docs.google.com/spreadsheets/d/14C5dVtiYuzBGIdwOBgyuQfwBqzefXdLDR6Un3dXxf9M/edit?usp=sharing)
+- [[Risk analysis table]]
 - [[Software architecture document (SAD)|SAD]]
