@@ -1,5 +1,5 @@
 # 1 Introduction
-The toolchain comes with `cdm-rt`, a set of standard libraries linked with each executable by default:
+The toolchain includes a set of standard libraries linked with each executable by default:
 - `libc` - standard C library functions, [freestanding subset](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf#page=22)
 - `crt0` - default interrupt vector table (IVT), startup code
 - `cdm-builtins` - software implementations of common operations with no hardware support
