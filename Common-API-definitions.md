@@ -69,7 +69,7 @@ The functions can be re-defined to override this behavior:
 - `_double_fault` - double fault
 
 > [!IMPORTANT]
-> MUST NOT return.
+> Must not return.
 
 ## `_interrupt_handler()` function
 ```c
