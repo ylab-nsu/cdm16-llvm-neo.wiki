@@ -78,6 +78,9 @@ The functions can be re-defined to override this behavior:
 ISR void _interrupt_handler(void);
 ```
 
+> [!NOTE] 
+> Only supported on the `cdm` target.
+
 This functon is called when handling an interrupt without a specific handler attached to it.
 
 Default behavior: `0xDED0` is loaded into `r0` and the processor is halted. The function can be re-defined to override this behavior.
