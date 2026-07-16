@@ -8,7 +8,9 @@ CDM-16 is an educational RISC processor architecture created at Novosibirsk Stat
 
 There has been an ongoing effort to build a fully-fledged C compiler targeting CDM-16 based on the LLVM compiler infrastructure. This project is the latest iteration.
 
-The compiler/LLVM backend has the following features:
+### Features
+
+The compiler/LLVM backend has the following notable features:
 - two target triples with different compilation drivers
   - `cdm-cocas` - uses Cocas for assembling and linking under the hood, compatible with existing projects
   - `cdm` - independent from Cocas, uses common formats (GNU assembly, ELF objects), much more flexible
@@ -17,7 +19,7 @@ The compiler/LLVM backend has the following features:
 - standard library (startup code, software arithmetic, freestanding subset of `libc`)
 - platform-specific APIs (special registers, interrupts, processor state)
 
-Each of these topics is covered on a separate page in this wiki.
+Each of these is covered on a separate page in this wiki.
 
 ### Rust compiler
 In addition to the C compiler, there is also an experimental version of the Rust toolchain based on the CDM-16 LLVM backend. It is already working well enough to write non-trivial programs with little friction. It is located in a separate GitHub repository: [`ylab-nsu/cdm16-rust`](https://github.com/ylab-nsu/cdm16-rust).
