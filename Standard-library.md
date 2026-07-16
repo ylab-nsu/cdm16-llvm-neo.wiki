@@ -1,6 +1,6 @@
 # 1 Introduction
 The toolchain includes a set of standard libraries linked with each executable by default:
-- `libc` - standard C library functions, [freestanding subset](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf#page=22)
+- `libc` - standard library functions, [freestanding subset](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf#page=22)
 - `crt0` - default interrupt vector table (IVT), startup code
 - `cdm-builtins` - software implementations of common operations with no hardware support
 
@@ -16,7 +16,7 @@ These can be fully or partially disabled with Clang linker options:
     - `-l:crt0-harvard.o` - `cdm` target, Harvard version
 
 # 2 `libc`
-The standard C library implementation for CDM-16 is a conforming *freestanding* implementation, as defined in [ISO/IEC 9899:2024 (C23), section 4.7](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf#page=22).
+The C standard library implementation for CDM-16 is a conforming *freestanding* implementation, as defined in [ISO/IEC 9899:2024 (C23), section 4.7](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf#page=22).
 
 It supports the following headers:
 - all declarations: `<float.h>`, `<iso646.h>`, `<limits.h>`, `<stdalign.h>`, `<stdarg.h>` `<stdbit.h>`, `<stdbool.h>`
