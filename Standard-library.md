@@ -9,7 +9,7 @@ These can be fully or partially disabled with Clang linker options:
 - `-nodefaultlibs` - disable `libc` and `cdm-builtins`, but keep `crt0`
 - `-nostartfiles` - disable `crt0`
 - `-lc` - explicitly enable `libc`
-- `-l:clang_rt.cdm-builtins.o` - explicitly enable `cdm-builtins`
+- `-lclang_rt.cdm-builtins` - explicitly enable `cdm-builtins`
 - explicitly enable `crt0` (different for each [LLVM target](./LLVM-targets) and [memory model](./Memory-models):
     - `-l:crt0.o` - `cdm-cocas` target
     - `-l:crt0-vonNeumann.o` - `cdm` target, von Neumann version
