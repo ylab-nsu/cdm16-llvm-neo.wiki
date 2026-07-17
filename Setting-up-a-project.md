@@ -137,8 +137,8 @@ SRC_DIR := ./src
 BUILD_DIR := ./build
 IMAGE_NAME := my-cool-project.img
 
-OBJCOPY := llvm-objcopy-cdm
 CC := clang-cdm
+OBJCOPY := llvm-objcopy-cdm
 CFLAGS := -ffreestanding -O2 -MMD -MP -I$(SRC_DIR)
 TARGET_ARCH := --target=cdm
 ASFLAGS :=
