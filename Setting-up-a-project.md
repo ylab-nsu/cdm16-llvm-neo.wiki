@@ -85,24 +85,32 @@ BUILD_DIR := ./build
 IMAGE_NAME := my-cool-project.img
 
 CC := clang-cdm
-CFLAGS := --target=cdm-cocas -ffreestanding -O2 -MMD -MP -I$(SRC_DIR)
+CFLAGS := -ffreestanding -O2 -MMD -MP -I$(SRC_DIR)
+TARGET_ARCH := --target=cdm-cocas
+ASFLAGS :=
 LDFLAGS :=
 
 C_SOURCES := main.c
+ASM_SOURCES :=
 
 C_OBJECTS := $(C_SOURCES:%=$(BUILD_DIR)/obj/%.obj)
 C_DEPS := $(C_SOURCES:%=$(BUILD_DIR)/obj/%.d)
+ASM_OBJECTS := $(ASM_SOURCES:%=$(BUILD_DIR)/obj/%.obj)
 TARGET_IMAGE := $(BUILD_DIR)/$(IMAGE_NAME)
 
 .PHONY: all
 all: $(TARGET_IMAGE)
 
-$(TARGET_IMAGE): $(C_OBJECTS)
-    $(LINK.c) -o $@ $^
+$(TARGET_IMAGE): $(C_OBJECTS) $(ASM_OBJECTS)
+    $(CC) $(CFLAGS) $(LDFLAGS) $(TARGET_ARCH) -o $@ $^
 
 $(C_OBJECTS): $(BUILD_DIR)/obj/%.obj: src/%
     @mkdir -p $(dir $@)
-    $(COMPILE.c) -o $@ $<
+    $(CC) $(CFLAGS) $(TARGET_ARCH) -c -o $@ $<
+
+$(ASM_OBJECTS): $(BUILD_DIR)/obj/%.obj: src/%
+    @mkdir -p $(dir $@)
+    $(CC) $(ASFLAGS) $(TARGET_ARCH) -c -o $@ $<
 
 .PHONY: clean
 clean:
@@ -131,13 +139,16 @@ IMAGE_NAME := my-cool-project.img
 
 OBJCOPY := llvm-objcopy-cdm
 CC := clang-cdm
-CFLAGS := --target=cdm -ffreestanding -O2 -MMD -MP -I$(SRC_DIR)
+CFLAGS := -ffreestanding -O2 -MMD -MP -I$(SRC_DIR)
+TARGET_ARCH := --target=cdm
+ASFLAGS :=
 LDFLAGS :=
 
 C_SOURCES := main.c
 
 C_OBJECTS := $(C_SOURCES:%=$(BUILD_DIR)/obj/%.o)
 C_DEPS := $(C_SOURCES:%=$(BUILD_DIR)/obj/%.d)
+ASM_OBJECTS := $(ASM_SOURCES:%=$(BUILD_DIR)/obj/%.o)
 TARGET_IMAGE := $(BUILD_DIR)/$(IMAGE_NAME)
 TARGET_BINARY := $(basename $(TARGET_IMAGE)).elf
 
@@ -147,12 +158,16 @@ all: $(TARGET_IMAGE)
 $(TARGET_IMAGE): $(TARGET_BINARY)
     $(OBJCOPY) -O logisim $< $@
 
-$(TARGET_BINARY): $(C_OBJECTS)
-    $(LINK.c) -o $@ $^
+$(TARGET_BINARY): $(C_OBJECTS) $(ASM_OBJECTS)
+    $(CC) $(CFLAGS) $(LDFLAGS) $(TARGET_ARCH) -o $@ $^
 
 $(C_OBJECTS): $(BUILD_DIR)/obj/%.o: src/%
     @mkdir -p $(dir $@)
-    $(COMPILE.c) -o $@ $<
+    $(CC) $(CFLAGS) $(TARGET_ARCH) -c -o $@ $<
+
+$(ASM_OBJECTS): $(BUILD_DIR)/obj/%.o: src/%
+    @mkdir -p $(dir $@)
+    $(CC) $(ASFLAGS) $(TARGET_ARCH) -c -o $@ $<
 
 .PHONY: clean
 clean:
