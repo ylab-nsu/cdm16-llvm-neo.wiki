@@ -8,6 +8,8 @@ It is often useful to write the performance-critical parts of the code in assemb
 
 Let's pretend that you have a software multiplication algorithm written in Cocas assembly that you want to use in your C project:
 ```asm
+rsect mul_i16
+
 mul_i16>
     ldi r2, 0
     cmp r1, 0
@@ -23,6 +25,8 @@ mul_i16_skip_add:
 mul_i16_end:
     move r2, r0
     rts
+
+end.
 ```
 
 There are several ways you can go about doing so.
