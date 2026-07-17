@@ -7,7 +7,7 @@
 - [[Platform headers]]
 
 ### Guides
-- [[Quick start]]
+- [[Getting started]]
 - [[Manual installation]]
 - [[Compiling and linking]]
 - [[Using C and assembly together]]
