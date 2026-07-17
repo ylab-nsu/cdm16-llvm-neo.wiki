@@ -5,7 +5,7 @@
 - [[ISA extensions]]
 - [[Standard library]]
 - [[Platform headers]]
-- [[CDM-16 ABI]]
+- [[CDM ABI]]
 
 ### Guides
 - [[Getting started]]
