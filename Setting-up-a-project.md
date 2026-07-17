@@ -1,0 +1,195 @@
+In this guide you will learn how to set up a new CDM-16 project following good practices.
+
+## Prerequisites
+This guide assumes that you have the CDM-16 LLVM toolchain installed and available in `PATH`. If not, see [[Getting started]].
+
+The project will use GNU Make for building and Git for version control. Make sure these programs are installed.
+
+# Basic setup
+Start by creating a new directory for your project and initializing a Git repository:
+```sh
+mkdir my-cool-project
+cd my-cool-project
+git init
+```
+
+Create a file called `.gitignore` and add `build/` to it. It is the directory that will contain intermediate build files and the final image:
+```gitignore
+build/
+```
+
+Create a subdirectory called `src`. It will contain your project's source code:
+```sh
+mkdir src
+```
+
+Create a C source file at `src/main.c`. It will contain your application's entry point:
+```c
+void main() {
+}
+```
+
+Create a file called `Makefile` in the project root. It will contain the build instructions for your project:
+```Makefile
+SRC_DIR := ./src
+BUILD_DIR := ./build
+IMAGE_NAME := my-cool-project.img
+
+CC := clang-cdm
+CFLAGS := --target=cdm-cocas -ffreestanding -O2 -MMD -MP -I$(SRC_DIR)
+LDFLAGS :=
+
+C_SOURCES := main.c
+
+C_OBJECTS := $(C_SOURCES:%=$(BUILD_DIR)/obj/%.obj)
+C_DEPS := $(C_SOURCES:%=$(BUILD_DIR)/obj/%.d)
+TARGET_IMAGE := $(BUILD_DIR)/$(IMAGE_NAME)
+
+.PHONY: all
+all: $(TARGET_IMAGE)
+
+$(TARGET_IMAGE): $(C_OBJECTS)
+    $(LINK.c) -o $@ $^
+
+$(C_OBJECTS): $(BUILD_DIR)/obj/%.obj: src/%
+    @mkdir -p $(dir $@)
+    $(COMPILE.c) -o $@ $<
+
+.PHONY: clean
+clean:
+    rm -rf $(BUILD_DIR)
+
+-include $(C_DEPS)
+```
+
+You can now build your project with GNU Make. The output Logisim image will be placed at `build/my-cool-project.img`
+```sh
+make
+```
+
+When you're done setting up the project, create a Git commit:
+```sh
+git add .
+git commit -m "Add project boilerplate"
+```
+
+# Adding more files
+
+You can create more C source code files in `src` and add them to your project by appending their names to `C_SOURCES` in `Makefile`. The names are separated by spaces. If a source file is in a subdirectory, use its path relative to `src`. 
+
+Each source file (except the entry point) usually has a corresponding header file that contains public function declarations and macro definitions. These headers should be placed alongside their source code counterparts. You don't need to register them in `Makefile`.
+
+For example, if your project looks like this:
+```txt
+my-cool-project
+┣━ src
+┃  ┣━ algorithm
+┃  ┃  ┣━ math.h
+┃  ┃  ┗━ math.c
+┃  ┣━ main.c
+┃  ┣━ io.h
+┃  ┗━ io.c
+┣━ Makefile
+┗━ .gitignore
+```
+
+`C_SOURCES` should be defined in your `Makefile` as follows:
+```Makefile
+C_SOURCES := main.c io.c algorithm/math.c
+```
+
+To use a function defined in a different source file:
+- add a declaration to the corresponding header file 
+- include the header in the file where you want to use the function
+
+For example:
+```c
+// algorithm/math.c
+void my_complex_algorithm(void) {
+    // This is the function you want to use in main.c
+}
+```
+```c
+// algorithm/math.h
+void my_complex_algorithm(void);
+```
+```c
+// main.c
+#include "algorithm/math.h"
+
+void main() {
+    my_complex_algorithm();
+}
+```
+
+# ELF target
+If you want to use the more flexible [ELF-based target](./LLVM-targets), you are going to need to modify `Makefile` slightly. You'll have to change `--target=cdm-cocas` to `--target=cdm` and create an additional build step that converts the ELF binary to a Logisim image.
+```Makefile
+SRC_DIR := ./src
+BUILD_DIR := ./build
+IMAGE_NAME := my-cool-project.img
+
+OBJCOPY := llvm-objcopy-cdm
+CC := clang-cdm
+CFLAGS := --target=cdm -ffreestanding -O2 -MMD -MP -I$(SRC_DIR)
+LDFLAGS :=
+
+C_SOURCES := main.c
+
+C_OBJECTS := $(C_SOURCES:%=$(BUILD_DIR)/obj/%.o)
+C_DEPS := $(C_SOURCES:%=$(BUILD_DIR)/obj/%.d)
+TARGET_IMAGE := $(BUILD_DIR)/$(IMAGE_NAME)
+TARGET_BINARY := $(basename $(TARGET_IMAGE)).elf
+
+.PHONY: all
+all: $(TARGET_IMAGE)
+
+$(TARGET_IMAGE): $(TARGET_BINARY)
+    $(OBJCOPY) -O logisim $< $@
+
+$(TARGET_BINARY): $(C_OBJECTS)
+    $(LINK.c) -o $@ $^
+
+$(C_OBJECTS): $(BUILD_DIR)/obj/%.o: src/%
+    @mkdir -p $(dir $@)
+    $(COMPILE.c) -o $@ $<
+
+.PHONY: clean
+clean:
+    rm -rf $(BUILD_DIR)
+
+-include $(C_DEPS)
+```
+
+# Visual Studio Code tasks
+If you are using VSCode, and you want to use the IDE tasks functionality (i.e. build the project with `Ctrl+Shift+B`), create a file called `.vscode/tasks.json` with the following contents:
+```json
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Project",
+            "type": "shell",
+            "command": "make",
+            "args": [ "all" ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Clean Project",
+            "type": "shell",
+            "command": "make",
+            "args": [ "clean" ],
+            "group": {
+                "kind": "build"
+            },
+            "problemMatcher": []
+        }
+    ]
+}
+```
+
+This file should be kept in Git.
