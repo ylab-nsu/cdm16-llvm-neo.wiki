@@ -1,6 +1,6 @@
 In this guide you will set up the CDM-16 LLVM toolchain and learn the basic usage.
 
-# Installing
+# 1 Installation
 
 If you are using WSL, Linux or macOS (aarch64 a.k.a. Apple silicon), you can use the automatic install script.
 
@@ -121,7 +121,7 @@ InstalledDir: <directory>
 Build config: +assertions
 ```
 
-# Usage
+# 2 Usage
 After completing the installation, you will have a subset of LLVM tools with support for targeting the CDM-16 processor. The names of these tools are suffixed with `-cdm` to differentiate them from the system LLVM toolchain. You will likely only need `clang-cdm` and `llvm-objcopy-cdm`.
 
 ### `clang-cdm`
