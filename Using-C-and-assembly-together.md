@@ -73,7 +73,7 @@ int mul_i16(int a, int b) {
 }
 ```
 
-Inline assembly blocks have input and output parameters. There are different types of parameters, but the most common type is `"r"`, which binds a register to a local variable. In this example, there is an output register named `[res]` bound to the variable `result`, and two in/out registers also bound to variables. These registers are referenced inside the assembly block with `%[res]`, `%[a]` and `%[b]`.
+Inline assembly blocks have input and output parameters. There are different types of parameters, but the most common type is `"r"`, which binds a compiler-allocated register to a local variable. In this example, there is an output register named `[res]` bound to the variable `result`, and two in/out registers also bound to variables. These registers are referenced inside the assembly block with `%[res]`, `%[a]` and `%[b]`.
 
 All labels are suffixed with `%=`. This pattern expands to a unique identifier for the current instance of the inline assembly block. This is a requirement for inline assembly blocks, because the compiler may insert them multiple times, causing a name conflict. When using the ELF target, you can also use [local numeric symbol names](https://ftp.gnu.org/old-gnu/Manuals/gas-2.9.1/html_node/as_48.html#Local%20Symbol%20Names).
 
