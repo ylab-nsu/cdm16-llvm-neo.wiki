@@ -37,7 +37,7 @@ There are several ways you can go about doing so.
 # Separate files
 Aside from C, Clang can also recognize and process assembly code and produce regular object files. Create a new file in the `src` directory. Name it `src/algorithm/arith.asm` and put the assembly code in the new file.
 
-Create a corresponding C header file named `src/algorithm/arith.h` with a prototype for the function (`mul_i16`). For information on the calling convention used by the compiler, see [[CDM-16 ABI]].
+Create a corresponding C header file named `src/algorithm/arith.h` with a prototype for the function (`mul_i16`). See [[CDM ABI]] for information on the calling convention used by the compiler.
 ```c
 int mul_i16(int a, int b);
 ```
