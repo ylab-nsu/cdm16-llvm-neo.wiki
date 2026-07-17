@@ -36,7 +36,7 @@ It supports the following headers:
 # 3 `crt0`
 This library provides an interrupt vector table with a default reset vector and exception handlers. Unlike other libraries, it is a plain object file, because it needs to be linked unconditionally.
 
-The startup vector initializes the stack pointer (`SP`) and the frame pointer (`FP`) registers. When using `-mmem-model=harvard`, it also copies `.data` from program memory into RAM and zeroes out `.bss` (see [[Memory models]]). It then pass control over to [`main`](./Common-API-definitions#main-function), which has to be defined for the program to be linked successfully.
+The startup vector initializes the stack pointer (`SP`) and the frame pointer (`FP`) registers. When using `-mmem-model=harvard`, it also copies `.data` from program memory into RAM and zeroes out `.bss` (see [[Memory models]]). It then passes control over to [`main`](./Common-API-definitions#main-function), which has to be defined for the program to be linked successfully.
 
 The default exception handler functions put a code into `r0` and halt the processor. This behavior can be overridden when compiling for the `cdm` target. For more info, see [the API reference](Common-API-definitions#exception-handler-functions).
 
