@@ -49,7 +49,7 @@ sudo pacman -Syu make git
 brew install make git
 ```
 > #### Note
-> GNU Make is called `gmake` instead of `make`.
+> GNU Make is named `gmake` instead of `make`.
 
 </details>
 
