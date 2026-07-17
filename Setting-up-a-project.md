@@ -4,6 +4,56 @@ In this guide you will learn how to set up a new CDM-16 project following good p
 This guide assumes that you have the CDM-16 LLVM toolchain installed and available in `PATH`. If not, see [[Getting started]].
 
 The project will use GNU Make for building and Git for version control. Make sure these programs are installed.
+Here are package manager commands for various common OS distributions:
+<details>
+<summary>Debian 12+, Ubuntu 22.04+, Linux Mint, Pop!_OS</summary>
+<br>
+
+```sh
+sudo apt-get update
+sudo apt-get install make git
+```
+
+</details>
+
+<details>
+<summary>Fedora</summary>
+<br>
+
+```sh
+sudo dnf install make git
+```
+
+</details>
+
+<details>
+<summary>Arch Linux, Manjaro, CachyOS</summary>
+<br>
+
+```sh
+sudo pacman -S curl make git
+```
+The command above may fail due to outdated repositories. 
+In this case, use this command to also perform a full system upgrade:
+```sh
+sudo pacman -Syu make git
+```
+
+</details>
+
+<details>
+<summary>macOS</summary>
+<br>
+
+```sh
+brew install make git
+```
+> #### Note
+> GNU Make is called `gmake` instead of `make`.
+
+</details>
+
+
 
 # Basic setup
 Start by creating a new directory for your project and initializing a Git repository:
