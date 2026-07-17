@@ -119,7 +119,7 @@ clang-cdm -O2 -c -o main.obj main.c
 clang-cdm -c -o io.obj io.asm
 ```
 
-Link object files into memory images with no special flags:
+Link object files and make memory images with no special flags:
 ```sh
 clang-cdm -o program.img io.obj main.obj
 ```
