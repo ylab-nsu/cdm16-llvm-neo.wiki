@@ -105,7 +105,7 @@ fish_add_path "$HOME/.llvm-cdm/bin"
 
 </details>
 
-After adding the line to your shell config, close and reopen your terminal emulator for the changes to take effect.
+After adding the `PATH` line to your shell's configuration file, close and reopen your terminal emulator for the changes to take effect.
 
 Verify the installation by running this command:
 ```sh
@@ -120,8 +120,6 @@ Thread model: posix
 InstalledDir: <directory>
 Build config: +assertions
 ```
-
-
 
 # Usage
 After completing the installation, you will have a subset of LLVM tools with support for targeting the CDM-16 processor. The names of these tools are suffixed with `-cdm` to differentiate them from the system LLVM toolchain. You will likely only need `clang-cdm` and `llvm-objcopy-cdm`.
