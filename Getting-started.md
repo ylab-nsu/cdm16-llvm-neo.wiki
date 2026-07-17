@@ -105,7 +105,23 @@ fish_add_path "$HOME/.llvm-cdm/bin"
 
 </details>
 
-Close and reopen your terminal emulator for the changes to take effect.
+After adding the line to your shell config, close and reopen your terminal emulator for the changes to take effect.
+
+Verify the installation by running this command:
+```sh
+clang-cdm --version
+```
+
+It should output something similar to the following:
+```txt
+clang version 21.1.2 (https://github.com/ylab-nsu/cdm16-llvm-neo <commit hash>)
+Target: cdm-unknown-unknown-cocas
+Thread model: posix
+InstalledDir: <directory>
+Build config: +assertions
+```
+
+
 
 # Usage
 After completing the installation, you will have a subset of LLVM tools with support for targeting the CDM-16 processor. The names of these tools are suffixed with `-cdm` to differentiate them from the system LLVM toolchain. You will likely only need `clang-cdm` and `llvm-objcopy-cdm`.
