@@ -8,8 +8,7 @@
 
 ### Guides
 - [[Getting started]]
-- [[Manual installation]]
-- [[Compiling and linking]]
+- [[Setting up a project]]
 - [[Using C and assembly together]]
 - [[Memory-mapped IO]]
 - [[Interrupt handlers]]
