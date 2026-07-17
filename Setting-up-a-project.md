@@ -182,7 +182,12 @@ clean:
 
 You can now build your project with GNU Make. The output Logisim image will be placed at `build/my-cool-project.img`
 ```sh
-make
+make all
+```
+
+You can also delete the build artifacts with the following command:
+```sh
+make clean
 ```
 
 When you're done setting up the project, create a Git commit:
