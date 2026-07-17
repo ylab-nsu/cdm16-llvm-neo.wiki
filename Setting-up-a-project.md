@@ -145,6 +145,7 @@ ASFLAGS :=
 LDFLAGS :=
 
 C_SOURCES := main.c
+ASM_SOURCES :=
 
 C_OBJECTS := $(C_SOURCES:%=$(BUILD_DIR)/obj/%.o)
 C_DEPS := $(C_SOURCES:%=$(BUILD_DIR)/obj/%.d)
