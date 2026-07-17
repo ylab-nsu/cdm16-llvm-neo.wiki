@@ -73,6 +73,45 @@ git add .
 git commit -m "Add project boilerplate"
 ```
 
+# ELF target
+If you want to use the more flexible [ELF-based target](./LLVM-targets), you are going to need to modify `Makefile` slightly. You'll have to change `--target=cdm-cocas` to `--target=cdm` and create an additional build step that converts the ELF binary to a Logisim image.
+```Makefile
+SRC_DIR := ./src
+BUILD_DIR := ./build
+IMAGE_NAME := my-cool-project.img
+
+OBJCOPY := llvm-objcopy-cdm
+CC := clang-cdm
+CFLAGS := --target=cdm -ffreestanding -O2 -MMD -MP -I$(SRC_DIR)
+LDFLAGS :=
+
+C_SOURCES := main.c
+
+C_OBJECTS := $(C_SOURCES:%=$(BUILD_DIR)/obj/%.o)
+C_DEPS := $(C_SOURCES:%=$(BUILD_DIR)/obj/%.d)
+TARGET_IMAGE := $(BUILD_DIR)/$(IMAGE_NAME)
+TARGET_BINARY := $(basename $(TARGET_IMAGE)).elf
+
+.PHONY: all
+all: $(TARGET_IMAGE)
+
+$(TARGET_IMAGE): $(TARGET_BINARY)
+    $(OBJCOPY) -O logisim $< $@
+
+$(TARGET_BINARY): $(C_OBJECTS)
+    $(LINK.c) -o $@ $^
+
+$(C_OBJECTS): $(BUILD_DIR)/obj/%.o: src/%
+    @mkdir -p $(dir $@)
+    $(COMPILE.c) -o $@ $<
+
+.PHONY: clean
+clean:
+    rm -rf $(BUILD_DIR)
+
+-include $(C_DEPS)
+```
+
 # Adding more files
 
 You can create more C source code files in `src` and add them to your project by appending their names to `C_SOURCES` in `Makefile`. The names are separated by spaces. If a source file is in a subdirectory, use its path relative to `src`. 
@@ -120,45 +159,6 @@ void my_complex_algorithm(void);
 void main() {
     my_complex_algorithm();
 }
-```
-
-# ELF target
-If you want to use the more flexible [ELF-based target](./LLVM-targets), you are going to need to modify `Makefile` slightly. You'll have to change `--target=cdm-cocas` to `--target=cdm` and create an additional build step that converts the ELF binary to a Logisim image.
-```Makefile
-SRC_DIR := ./src
-BUILD_DIR := ./build
-IMAGE_NAME := my-cool-project.img
-
-OBJCOPY := llvm-objcopy-cdm
-CC := clang-cdm
-CFLAGS := --target=cdm -ffreestanding -O2 -MMD -MP -I$(SRC_DIR)
-LDFLAGS :=
-
-C_SOURCES := main.c
-
-C_OBJECTS := $(C_SOURCES:%=$(BUILD_DIR)/obj/%.o)
-C_DEPS := $(C_SOURCES:%=$(BUILD_DIR)/obj/%.d)
-TARGET_IMAGE := $(BUILD_DIR)/$(IMAGE_NAME)
-TARGET_BINARY := $(basename $(TARGET_IMAGE)).elf
-
-.PHONY: all
-all: $(TARGET_IMAGE)
-
-$(TARGET_IMAGE): $(TARGET_BINARY)
-    $(OBJCOPY) -O logisim $< $@
-
-$(TARGET_BINARY): $(C_OBJECTS)
-    $(LINK.c) -o $@ $^
-
-$(C_OBJECTS): $(BUILD_DIR)/obj/%.o: src/%
-    @mkdir -p $(dir $@)
-    $(COMPILE.c) -o $@ $<
-
-.PHONY: clean
-clean:
-    rm -rf $(BUILD_DIR)
-
--include $(C_DEPS)
 ```
 
 # Visual Studio Code tasks
