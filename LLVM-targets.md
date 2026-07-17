@@ -111,5 +111,4 @@ Here are some notable limitations of the `cdm-cocas` target:
 - weak symbols and imports are not supported
 - assembly label aliases are not supported
 - each C compiler-generated object file is a single relocatable section
-- C inline assembly blocks cannot contain label definitions
 - Harvard memory model is not supported
