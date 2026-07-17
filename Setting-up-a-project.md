@@ -102,19 +102,19 @@ TARGET_IMAGE := $(BUILD_DIR)/$(IMAGE_NAME)
 all: $(TARGET_IMAGE)
 
 $(TARGET_IMAGE): $(C_OBJECTS) $(ASM_OBJECTS)
-    $(CC) $(CFLAGS) $(LDFLAGS) $(TARGET_ARCH) -o $@ $^
+	$(CC) $(CFLAGS) $(LDFLAGS) $(TARGET_ARCH) -o $@ $^
 
 $(C_OBJECTS): $(BUILD_DIR)/obj/%.obj: src/%
-    @mkdir -p $(dir $@)
-    $(CC) $(CFLAGS) $(TARGET_ARCH) -c -o $@ $<
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $(TARGET_ARCH) -c -o $@ $<
 
 $(ASM_OBJECTS): $(BUILD_DIR)/obj/%.obj: src/%
-    @mkdir -p $(dir $@)
-    $(CC) $(ASFLAGS) $(TARGET_ARCH) -c -o $@ $<
+	@mkdir -p $(dir $@)
+	$(CC) $(ASFLAGS) $(TARGET_ARCH) -c -o $@ $<
 
 .PHONY: clean
 clean:
-    rm -rf $(BUILD_DIR)
+	rm -rf $(BUILD_DIR)
 
 -include $(C_DEPS)
 ```
@@ -157,22 +157,22 @@ TARGET_BINARY := $(basename $(TARGET_IMAGE)).elf
 all: $(TARGET_IMAGE)
 
 $(TARGET_IMAGE): $(TARGET_BINARY)
-    $(OBJCOPY) -O logisim $< $@
+	$(OBJCOPY) -O logisim $< $@
 
 $(TARGET_BINARY): $(C_OBJECTS) $(ASM_OBJECTS)
-    $(CC) $(CFLAGS) $(LDFLAGS) $(TARGET_ARCH) -o $@ $^
+	$(CC) $(CFLAGS) $(LDFLAGS) $(TARGET_ARCH) -o $@ $^
 
 $(C_OBJECTS): $(BUILD_DIR)/obj/%.o: src/%
-    @mkdir -p $(dir $@)
-    $(CC) $(CFLAGS) $(TARGET_ARCH) -c -o $@ $<
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $(TARGET_ARCH) -c -o $@ $<
 
 $(ASM_OBJECTS): $(BUILD_DIR)/obj/%.o: src/%
-    @mkdir -p $(dir $@)
-    $(CC) $(ASFLAGS) $(TARGET_ARCH) -c -o $@ $<
+	@mkdir -p $(dir $@)
+	$(CC) $(ASFLAGS) $(TARGET_ARCH) -c -o $@ $<
 
 .PHONY: clean
 clean:
-    rm -rf $(BUILD_DIR)
+	rm -rf $(BUILD_DIR)
 
 -include $(C_DEPS)
 ```
