@@ -78,7 +78,13 @@ void main() {
 }
 ```
 
-Create a file called `Makefile` in the project root. It will contain the build instructions for your project:
+Create a file named `Makefile` in the project root. It will contain the build instructions for your project. Depending on the LLVM target you are using, the contents of this file will be sligtly different.
+The ELF version has an extra build step that converts the ELF binary to a Logisim image. See [[LLVM targets]].
+
+<details>
+<summary>Makefile for Cocas target</summary>
+<p>
+
 ```Makefile
 SRC_DIR := ./src
 BUILD_DIR := ./build
@@ -119,19 +125,13 @@ clean:
 -include $(C_DEPS)
 ```
 
-You can now build your project with GNU Make. The output Logisim image will be placed at `build/my-cool-project.img`
-```sh
-make
-```
+</p>
+</details>
 
-When you're done setting up the project, create a Git commit:
-```sh
-git add .
-git commit -m "Add project boilerplate"
-```
+<details>
+<summary>Makefile for ELF target</summary>
+<p>
 
-# ELF target
-If you want to use the more flexible [ELF-based target](./LLVM-targets), you are going to need to modify `Makefile` slightly. You'll have to change `--target=cdm-cocas` to `--target=cdm` and create an additional build step that converts the ELF binary to a Logisim image.
 ```Makefile
 SRC_DIR := ./src
 BUILD_DIR := ./build
@@ -175,6 +175,20 @@ clean:
 	rm -rf $(BUILD_DIR)
 
 -include $(C_DEPS)
+```
+
+</p>
+</details>
+
+You can now build your project with GNU Make. The output Logisim image will be placed at `build/my-cool-project.img`
+```sh
+make
+```
+
+When you're done setting up the project, create a Git commit:
+```sh
+git add .
+git commit -m "Add project boilerplate"
 ```
 
 # Adding more files
