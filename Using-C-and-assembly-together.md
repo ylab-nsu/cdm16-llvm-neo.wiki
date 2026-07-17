@@ -4,7 +4,7 @@ In this guide you will learn how to include assembly code in your C projects.
 This guide assumes that you have set up a project, as described in [[Setting up a project]].
 
 # Introduction
-It is often useful to write the performance-critical parts of the code in assembly.
+It is often useful to write performance-critical code in assembly.
 
 Let's pretend that you have a software multiplication algorithm written in Cocas assembly that you want to use in your C project:
 ```asm
