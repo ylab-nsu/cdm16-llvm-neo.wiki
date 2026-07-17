@@ -78,7 +78,7 @@ void main() {
 }
 ```
 
-Create a file named `Makefile` in the project root. It will contain the build instructions for your project. Depending on the LLVM target you are using, the contents of this file will be sligtly different.
+Create a file named `Makefile` in the project root. It will contain the build instructions for your project. Depending on the target you are using, the contents of this file will be slightly different.
 The ELF version has an extra build step that converts the ELF binary to a Logisim image. See [[LLVM targets]].
 
 <details>
