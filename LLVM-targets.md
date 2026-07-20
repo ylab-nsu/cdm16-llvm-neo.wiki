@@ -40,7 +40,7 @@ Unlike Cocas, LLVM LLD does not support absolute sections (`asect` directives). 
 Section placement is controlled via [linker scripts](https://ftp.gnu.org/old-gnu/Manuals/ld-2.9.1/html_chapter/ld_3.html).
 
 The target provides a default linker script that places the interrupt vector table (IVT) at the start of the address space and code/data sections after the IVT.
-The range of addresses used for placing non-IVT sections can be controlled with special symbols in additional linker scripts (passed without `-t`).
+The range of addresses used for placing non-IVT sections can be controlled with special symbols in additional linker scripts (passed without `-T`).
 This is useful for reserving address ranges for memory-mapped I/O (MMIO).
 | Symbol       | Default value                                                           | Description                                           |
 | ------------ | ----------------------------------------------------------------------- | ----------------------------------------------------- |
