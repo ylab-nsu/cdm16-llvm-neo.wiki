@@ -20,7 +20,7 @@ Writing to the TX register puts a byte into the transmit queue. Reading from the
 
 We will bind the symbol `UART` to the base address of the UART component. `UART+0` will be the flags register, and `UART+1` will be RX/TX. We will use this symbol as a global variable in C. The steps to do this vary depending on the target used (see [[LLVM targets]]).
 
-# Binding an absolute address to a symbol
+# Binding a symbol to an absolute address
 ### Cocas target (`--target=cdm-cocas`)
 On the Cocas target, we are going to use a dummy absolute section at the address of our UART component. `UART` is going to point at the beginning of this section.
 
