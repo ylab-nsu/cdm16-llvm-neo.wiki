@@ -35,9 +35,9 @@ There are several ways you can go about doing so.
 > This is just an example. Do not use this in your project. [`cdm-builtins`](./Standard-library) already provides a software multiplication algorithm which is called when you use the `*` operator in C.
 
 # Separate files
-Aside from C, Clang can also recognize and process assembly code and produce regular object files. Create a new file in the `src` directory. Name it `src/algorithm/arith.asm` and put the assembly code in the new file.
+Aside from C, Clang can also recognize and process assembly code and produce regular object files. Create a new file in the `src/algorithm` directory. Name it `arith.asm` and put the assembly code in the new file.
 
-Create a corresponding C header file named `src/algorithm/arith.h` with a prototype for the function. See [[CDM ABI]] for information on the calling convention used by the compiler.
+Create a corresponding C header file named `arith.h` in `src/algorithm` with a prototype for the function. See [[CDM ABI]] for information on the calling convention used by the compiler.
 ```c
 int mul_i16(int a, int b);
 ```
@@ -47,7 +47,7 @@ Now modify your `Makefile` and add `algorithm/arith.asm` to the `ASM_SOURCES` va
 ASM_SOURCES := algorithm/arith.asm
 ```
 
-That's it. The steps are the same for both targets. Obviously, for the ELF target, the contents of `src/algorithm/arith.asm` would be slightly different. See [[LLVM targets]] for information on syntax differences.
+That's it. The steps are the same for both targets. For the ELF target, the contents of `arith.asm` would be slightly different. See [[LLVM targets]] for information on syntax differences.
 
 # Inline assembly
 Another option you have is to include assembly snippets directly in your C code with inline assembly.
