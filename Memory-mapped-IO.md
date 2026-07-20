@@ -44,7 +44,7 @@ ASM_SOURCES := uart.asm # <existing ASM sources>
 ### ELF target (`--target=cdm`)
 Absolute sections (`asect`) are not a thing in ELF. All sections act as relocatable sections (`rsect`). You cannot set the load address of a section in assembly. Instead, section placement is controlled by [linker scripts](https://ftp.gnu.org/old-gnu/Manuals/ld-2.9.1/html_chapter/ld_3.html#SEC6).
 
-The toolchain provides a default linker script we can extend. It recognizes two special symbols that specify the address range the linker will use for regular sections - `RAM_ORIGIN` and `RAM_LENGTH`. By default, `RAM_ORIGIN` is set to the end of the IVT (`0x100`), and `RAM_LENGTH` is set to the maximum possible value. These symbols can be used to reserve an address range at the start and/or the end of the address space. We can also directly assign values to symbols in linker scripts.
+The toolchain provides a default linker script we can extend. This script recognizes two special symbols which specify the address range the linker will use for regular sections: `RAM_ORIGIN` and `RAM_LENGTH`. By default, `RAM_ORIGIN` is set to the end of the IVT (`0x100`), and `RAM_LENGTH` is set to the maximum possible value. These symbols can be used to reserve an address range at the start and/or the end of the address space. We can also directly assign values to symbols in linker scripts.
 
 Create a new file in the root directory named `memory.ld`. Move the RAM origin to `0x110` to avoid the reserved addresses, and assign address `0x10d` to `UART`:
 ```ld
@@ -60,7 +60,7 @@ $(TARGET_BINARY): $(C_OBJECTS) $(ASM_OBJECTS) memory.ld # <--- HERE
 ```
 
 # C code
-Now we can access the symbol from C code and assembly and use it to read from and write to the registers. We are going to do a standard setup with a device struct and a global variable in C.
+Now we can access the symbol from C or assembly and use it to read from and write to the registers. We are going to do a standard setup with a device struct and a global variable in C.
 
 Create a new header named `uart.h`. Declare a struct type for the UART registers and an `extern` global variable of this type with the same name as our symbol - `UART`.
 ```c
@@ -72,7 +72,7 @@ typedef struct {
 extern uart_t UART;
 ```
 
-Here the fields of the struct are declared `volatile` to prevent the compiler from optimizing away reads and writes to them. We want each access to be left as is. The `flags` field is declared `const` because writes to the corresponding address are not supported.
+Here the fields of the struct are declared `volatile` to prevent the compiler from optimizing away reads and writes to them. We want each access to occur exactly as written, without the compiler reordering, combining, or eliminating any read or write. The `flags` field is declared `const` because writes to the corresponding address are not supported.
 
 Finally, create a helper function to output a string to UART.
 
