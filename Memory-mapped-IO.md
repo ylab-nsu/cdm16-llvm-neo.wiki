@@ -1,4 +1,4 @@
-In this guide you will learn how to access memory-mapped I/O registers in C.
+In this guide, you will learn how to access memory-mapped I/O registers in C.
 
 ## Prerequisites
 This guide assumes that you have a project set up as described in [[Setting up a project]].
@@ -6,19 +6,19 @@ This guide assumes that you have a project set up as described in [[Setting up a
 # Introduction
 One of the easiest ways to implement input and output is via memory-mapped registers. With this approach, a set of memory addresses (usually a contiguous range) is reserved for I/O device registers. Reading from or writing to these addresses will result in an input or output operation respectively.
 
-In this guide we will control a [Logisim UART](https://github.com/cdm-processors/logisim-uart/) with its registers mapped to two bytes of the address space.
+In this guide, we will control a [Logisim UART](https://github.com/cdm-processors/logisim-uart/) with its registers mapped to two bytes of the address space.
 
-![von Neumann CDM-16 setup in Logisim, two address decoders for the I/O registers, a UART component connected to the data bus and the decoders](io_uart_example.png)
+![von Neumann CDM-16 setup in Logisim: two address decoders for the I/O registers, a UART component connected to the data bus and the decoders](io_uart_example.png)
 
-| Name  | Address | Width | Access | Description     |
-| ----- | ------- | ----- | ------ | --------------- |
-| Flags | `0x10d` | 1     | Read   | Status flags    |
-| RX    | `0x10e` | 1     | Read   | Receive queue   |
-| TX    | `0x10e` | 1     | Write  | Transmit queue  |
+| Name  | Address | Width (bytes) | Access | Description     |
+| ----- | ------- | ------------- | ------ | --------------- |
+| Flags | `0x10d` | 1             | Read   | Status flags    |
+| RX    | `0x10e` | 1             | Read   | Receive queue   |
+| TX    | `0x10e` | 1             | Write  | Transmit queue  |
 
-Writing to the TX register puts a byte into the transmit queue. Reading from the RX register removes a byte from the receive queue (destructive reads). Bit 0 (LSB) of the flags register indicates that there is a telnet connection established. Bit 1 of the flags register indicates that there are bytes in the receive queue.
+Writing to the TX register puts a byte into the transmit queue. Reading from the RX register removes a byte from the receive queue (reads are destructive). Bit 0 (LSB) of the flags register indicates that a telnet connection is established. Bit 1 of the flags register indicates that there are bytes in the receive queue.
 
-We will bind the symbol `UART` to the base address of the UART component. `UART+0` will be the flags register, `UART+1` will be RX/TX. We will use this symbol as a global variable in C. The steps to do this are different depending on the target used (see [[LLVM targets]]).
+We will bind the symbol `UART` to the base address of the UART component. `UART+0` will be the flags register, `UART+1` will be RX/TX. We will use this symbol as a global variable in C. The steps to do this vary depending on the target used (see [[LLVM targets]]).
 
 # Binding an absolute address to a symbol
 ### Cocas target (`--target=cdm-cocas`)
