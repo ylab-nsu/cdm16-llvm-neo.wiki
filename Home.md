@@ -22,4 +22,4 @@ The compiler/LLVM backend has the following notable features:
 Each of these features is covered on a separate page in this wiki.
 
 ### Rust compiler
-In addition to the C compiler, there is also an experimental version of the Rust toolchain based on the CDM-16 LLVM backend. It is already working well enough to write non-trivial programs with little friction. It is located in a separate GitHub repository: [`ylab-nsu/cdm16-rust`](https://github.com/ylab-nsu/cdm16-rust).
+In addition to the C compiler, there is an experimental version of the Rust toolchain based on the CDM-16 LLVM backend. It is already working well enough to write non-trivial programs with little friction. It is located in a separate GitHub repository: [`ylab-nsu/cdm16-rust`](https://github.com/ylab-nsu/cdm16-rust).
