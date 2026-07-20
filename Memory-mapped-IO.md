@@ -24,7 +24,7 @@ We will bind the symbol `UART` to the base address of the UART component. `UART+
 ### Cocas target (`--target=cdm-cocas`)
 On the Cocas target, we are going to use a dummy absolute section at the address of our UART component. `UART` is going to point at the beginning of this section.
 
-Create a new file named `uart.asm` with the following contents:
+Create a new file named `uart.asm` in `src` with the following contents:
 ```asm
 asect 0x10d
 UART>
@@ -67,7 +67,7 @@ $(TARGET_BINARY): $(C_OBJECTS) $(ASM_OBJECTS) $(LD_SCRIPTS)
 # C code
 Now we can access the symbol from C or assembly and use it to read from and write to the registers. We are going to implement a standard setup with a device structure and a global variable in C.
 
-Create a new header named `uart.h`. Declare a struct type for the UART registers and an `extern` global variable of this type with the same name as our symbol - `UART`.
+Create a new header named `uart.h` in `src`. Declare a struct type for the UART registers and an `extern` global variable of this type with the same name as our symbol - `UART`.
 ```c
 typedef struct {
     const volatile char flags;
@@ -81,12 +81,12 @@ Here, the fields of the struct are declared `volatile` to prevent the compiler f
 
 Finally, create a helper function to output a string to the UART.
 
-Declare the prototype in `uart.h`:
+Declare the prototype in `src/uart.h`:
 ```c
 void uart_putstr(const char *str);
 ```
 
-Create a new source file named `uart.c` and add it to the Makefile. Implement the function as follows:
+Create a new source file named `uart.c` in `src` and add it to `C_SOURCES` in the Makefile. Implement the function as follows:
 ```c
 #include "uart.h"
 
