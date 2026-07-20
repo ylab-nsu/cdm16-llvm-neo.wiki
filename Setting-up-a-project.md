@@ -277,6 +277,6 @@ If you are using VSCode, and you want to use the IDE task functionality (i.e. bu
 ```
 
 > [!NOTE]
-> If you are using macOS, change `make` to `gmake` here.
+> If you are using macOS, change the value of `command` from `make` to `gmake`.
 
 This file should be kept in Git.
