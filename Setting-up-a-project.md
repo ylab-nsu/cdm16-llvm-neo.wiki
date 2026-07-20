@@ -62,7 +62,7 @@ cd my-cool-project
 git init
 ```
 
-Create a file called `.gitignore` and add `build/` to it. This directory that will contain intermediate build files and the final image:
+Create a file called `.gitignore` and add `build/` to it. The `build` directory that will contain intermediate build files and the final image:
 ```gitignore
 build/
 ```
