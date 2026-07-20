@@ -1,7 +1,7 @@
 In this guide you will learn how to include assembly code in your C projects.
 
 ## Prerequisites
-This guide assumes that you have set up a project, as described in [[Setting up a project]].
+This guide assumes that you have a project set up as described in [[Setting up a project]].
 
 # Introduction
 It is often useful to write performance-critical code in assembly. Some code, like task switching, is just impossible to write in C, and has to be written in assembly.
