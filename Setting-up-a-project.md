@@ -74,7 +74,8 @@ mkdir src
 
 Create a C source file at `src/main.c`. It will contain your application's entry point:
 ```c
-void main(void) {
+int main(void) {
+    return 0;
 }
 ```
 
@@ -240,8 +241,9 @@ void my_complex_algorithm(void);
 // main.c
 #include "algorithm/math.h"
 
-void main() {
+int main(void) {
     my_complex_algorithm();
+    return 0;
 }
 ```
 
