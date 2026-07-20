@@ -5,28 +5,28 @@ Built-in macros and definitions.
 #define __CDM__
 ```
 
-Defined when compiling a source file for `cdm-cocas` or `cdm` target.
+Defined automatically when compiling a source file for `cdm-cocas` or `cdm` target.
 
 ## `__COCAS__` macro
 ```c
 #define __COCAS__
 ```
 
-Defined when compiling a source file for the `cdm-cocas` target.
+Defined automatically when compiling a source file for the `cdm-cocas` target.
 
 ## `__VON_NEUMANN__` macro
 ```c
 #define __VON_NEUMANN__
 ```
 
-Defined when compiling for the [von Neumann memory architecture](https://en.wikipedia.org/wiki/Von_Neumann_architecture) (using `-mmem-model=vonNeumann`).
+Defined automatically when compiling for the [von Neumann memory architecture](https://en.wikipedia.org/wiki/Von_Neumann_architecture) (using `-mmem-model=vonNeumann`).
 
 ## `__HARVARD__` macro
 ```c
 #define __HARVARD__
 ```
 
-Defined when compiling for the [Harvard memory architecture](https://en.wikipedia.org/wiki/Harvard_architecture) (using `-mmem-model=harvard`).
+Defined automatically when compiling for the [Harvard memory architecture](https://en.wikipedia.org/wiki/Harvard_architecture) (using `-mmem-model=harvard`).
 
 ## `__progmem` macro
 ```c
