@@ -31,7 +31,7 @@ sudo dnf install make git
 <br>
 
 ```sh
-sudo pacman -S curl make git
+sudo pacman -S make git
 ```
 The command above may fail due to outdated repositories. 
 In this case, use this command to also perform a full system upgrade:
