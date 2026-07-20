@@ -1,9 +1,9 @@
-In this guide you will learn how to set up a new CDM-16 project following good practices.
+In this guide, you will learn how to set up a new CDM-16 project following good practices.
 
 ## Prerequisites
 This guide assumes that you have the CDM-16 LLVM toolchain installed and available in `PATH`. If not, see [[Getting started]].
 
-The project will use GNU Make for building and Git for version control. Make sure these programs are installed.
+The project will use GNU Make for building and Git for version control. Ensure these programs are installed.
 Here are package manager commands for various common OS distributions:
 <details>
 <summary>Debian 12+, Ubuntu 22.04+, Linux Mint, Pop!_OS</summary>
@@ -62,7 +62,7 @@ cd my-cool-project
 git init
 ```
 
-Create a file called `.gitignore` and add `build/` to it. It is the directory that will contain intermediate build files and the final image:
+Create a file called `.gitignore` and add `build/` to it. This directory that will contain intermediate build files and the final image:
 ```gitignore
 build/
 ```
@@ -198,9 +198,9 @@ git commit -m "Add project boilerplate"
 
 # Adding more files
 
-You can create more C source code files in `src` and add them to your project by appending their names to `C_SOURCES` in `Makefile`. The names are separated by spaces. If a source file is in a subdirectory, use its path relative to `src`. 
+You can create more C source code files in `src` and add them to your project by appending their names to `C_SOURCES` in the Makefile. The names are separated by spaces. If a source file is in a subdirectory, use its path relative to `src`. 
 
-Each source file (except the entry point) usually has a corresponding header file that contains public function declarations and macro definitions. These headers should be placed alongside their source code counterparts. You don't need to register them in `Makefile`.
+Every source file (except the entry point) typically has a corresponding header file containing public function declarations and macro definitions. Place these header files alongside their source code counterparts. You do not need to register them in the Makefile.
 
 For example, if your project looks like this:
 ```txt
@@ -216,7 +216,7 @@ my-cool-project
 ┗━ .gitignore
 ```
 
-`C_SOURCES` should be defined in your `Makefile` as follows:
+`C_SOURCES` should be defined in your Makefile as follows:
 ```Makefile
 C_SOURCES := main.c io.c algorithm/math.c
 ```
@@ -275,5 +275,8 @@ If you are using VSCode, and you want to use the IDE task functionality (i.e. bu
     ]
 }
 ```
+
+> [!NOTE]
+> If you are using macOS, change `make` to `gmake` here.
 
 This file should be kept in Git.
