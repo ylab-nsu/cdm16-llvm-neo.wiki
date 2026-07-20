@@ -246,7 +246,7 @@ void main() {
 ```
 
 # Visual Studio Code tasks
-If you are using VSCode, and you want to use the IDE task functionality (i.e. build the project with `Ctrl+Shift+B`), create a file called `.vscode/tasks.json` with the following contents:
+If you are using VSCode, and you want to use the IDE task functionality (i.e. build the project with `Ctrl+Shift+B`), create a file named `.vscode/tasks.json` with the following contents:
 ```json
 {
     "version": "2.0.0",
