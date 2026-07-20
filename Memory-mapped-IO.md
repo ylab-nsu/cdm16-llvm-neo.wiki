@@ -46,7 +46,7 @@ Absolute sections (`asect`) are not supported in ELF. All sections act as reloca
 
 The toolchain provides a default linker script that we can extend. This script recognizes two special symbols that specify the address range the linker will use for regular sections: `RAM_ORIGIN` and `RAM_LENGTH`. By default, `RAM_ORIGIN` is set to the end of the interrupt vector table (`0x100`), and `RAM_LENGTH` is set to the maximum possible value. These symbols can be used to reserve an address range at the start and/or the end of the address space. We can also directly assign values to symbols in linker scripts.
 
-Create a new file in the root directory named `memory.ld`. Move the RAM origin to `0x110` to avoid the reserved addresses, and assign address `0x10d` to `UART`:
+Create a new file named `memory.ld` in the project root directory. Move the RAM origin to `0x110` to avoid the reserved addresses, and assign address `0x10d` to `UART`:
 ```ld
 RAM_ORIGIN = 0x110;
 
