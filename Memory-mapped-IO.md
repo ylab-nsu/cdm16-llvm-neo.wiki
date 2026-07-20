@@ -53,7 +53,7 @@ RAM_ORIGIN = 0x110;
 UART = 0x10d;
 ```
 
-In the makefile, create a new variable named `LD_SCRIPTS` for the list of linker scripts. Add `memory.ld` to the list. Add `$(LD_SCRIPTS)` to the prerequisite section of the ELF binary target.
+In the makefile, create a new variable named `LD_SCRIPTS` for the list of linker scripts used during the final linking stage. Add `memory.ld` to the list. Add `$(LD_SCRIPTS)` to the prerequisite section of the ELF binary target.
 ```Makefile
 LD_SCRIPTS := memory.ld
 
