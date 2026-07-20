@@ -74,7 +74,7 @@ mkdir src
 
 Create a C source file at `src/main.c`. It will contain your application's entry point:
 ```c
-void main() {
+void main(void) {
 }
 ```
 
