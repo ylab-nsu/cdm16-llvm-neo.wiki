@@ -87,7 +87,7 @@ Default behavior: `0xDED0` is loaded into `r0` and the processor is halted. The 
 
 ## `main()` function
 ```c
-void main(void);
+int main(void);
 ```
 
 The main entry point to the application.
