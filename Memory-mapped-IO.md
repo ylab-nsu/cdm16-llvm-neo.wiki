@@ -53,9 +53,11 @@ RAM_ORIGIN = 0x110;
 UART = 0x10d;
 ```
 
-In the makefile, add the linker script to the list of dependencies of the ELF binary:
+In the makefile, create a new variable named `LD_SCRIPTS` for the list of linker scripts. Add `memory.ld` to the list. Add `$(LD_SCRIPTS)` to the prerequisite section of the ELF binary target.
 ```Makefile
-$(TARGET_BINARY): $(C_OBJECTS) $(ASM_OBJECTS) memory.ld # <--- HERE
+LD_SCRIPTS := memory.ld
+
+$(TARGET_BINARY): $(C_OBJECTS) $(ASM_OBJECTS) $(LD_SCRIPTS)
 	$(CC) $(CFLAGS) $(LDFLAGS) $(TARGET_ARCH) -o $@ $^
 ```
 
