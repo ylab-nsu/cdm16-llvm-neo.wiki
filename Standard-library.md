@@ -47,7 +47,7 @@ You can add application-specific interrupt handlers using the [`INTERRUPT_VECTOR
 > If you want to use interrupts in a Cocas-based project, you must define a custom IVT in assembly with `asect 0` and disable `crt0` with `-nostartfiles`.
 
 # 4 `cdm-builtins`
-The builtins library provides functions that implement various operations that cannot be implemented as hardware instructions. Calls to these functions are emitted by the compiler. You can disable `cdm-builtins` to provide your own implementations (e.g. hardware acceleration).
+The builtins library provides functions that implement various operations that cannot be implemented as hardware instructions. Calls to these functions are emitted by the compiler (e.g., when you use `%` operator in C). You can disable `cdm-builtins` to provide your own implementations (e.g., with hardware acceleration).
 
 Currently, `cdm-builtins` provides:
 - `__mulhi3`, `__mulsi3`, `__muldi3` - multiplication (16, 32, 64-bit)
@@ -59,6 +59,3 @@ Currently, `cdm-builtins` provides:
 - `__adddi3`, `__subdi3`, `__negdi2` - 64-bit addition, subtraction and arithmetic negation
 
 These functions have the same semantics and signatures as in GCC's `libgcc` and LLVM's `compiler-rt`. See [the GCC docs](https://gcc.gnu.org/onlinedocs/gccint/Integer-library-routines.html) for more info.
-
-> [!TIP]
-> Do not use these functions directly in C. Use the operators built into the language.
