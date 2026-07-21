@@ -1,4 +1,4 @@
-In this guide, you will learn how to write interrupt service routines (ISRs) in C and register them in the interrupt vector table (IVT).
+In this guide, you will learn how to write interrupt service routines in C and register them in the interrupt vector table.
 
 ## Prerequisites
 This guide assumes that you have a project set up as described in [[Setting up a project]]. You should have also read [[Using C and assembly together]].
