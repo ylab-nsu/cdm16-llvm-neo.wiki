@@ -51,7 +51,7 @@ That's it. The steps are the same for both targets. For the ELF target, the cont
 
 <details>
 <summary>
-Assembly code for ELF target
+Assembly code for the ELF target
 </summary>
 
 ```asm
