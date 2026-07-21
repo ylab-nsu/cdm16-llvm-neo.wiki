@@ -12,7 +12,7 @@ It accepts one of the following values:
 | `vonNeumann` | `vn`       | von Neumann memory model |
 | `harvard`    | `hv`       | Harvard memory model     |
 
-This option does not affect codegen in any way. It only changes the version of `crt0.o` linked with the final executable and the linker script (see [[Standard library]] and [[Default linker scripts]]).
+This option does not affect codegen in any way. It only changes the version of `crt0.o` linked with the final executable and the linker script (see [Standard Library](Standard-library#3-crt0) and [[Default linker scripts]]).
 The default memory model is von Neumann (used when `-mmem-model=` is not specified).
 
 It is possible to detect the memory model being used at compile time by checking the presence of the [`__VON_NEUMANN__`](https://github.com/ylab-nsu/cdm16-llvm-neo/wiki/Common-API-definitions#__von_neumann__-macro)
