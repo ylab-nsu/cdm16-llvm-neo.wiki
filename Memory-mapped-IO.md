@@ -59,7 +59,7 @@ LD_SCRIPTS := memory.ld
 ```
 
 > [!NOTE]
-> The linker script is intentionally passed without `-T` to tell Clang and the linker to treat it as an implicit linker script, augmenting the default script. If you want to replace the default linker script with a custom one, add it as to the list of prerequisites of `$(TARGET_BINARY)` and modify the recipe. Use `$(C_OBJECTS) $(ASM_OBJECTS)` instead of `$^` and pass your linker script to `$(CC)` with `-T`.
+> The linker script is intentionally passed to Clang without `-T` to tell the driver to treat it as an implicit linker script, augmenting the default script. If you want to replace the default linker script with a custom one, add it as to the list of prerequisites of `$(TARGET_BINARY)` and modify the recipe. Use `$(C_OBJECTS) $(ASM_OBJECTS)` instead of `$^` and pass your linker script to `$(CC)` with `-T`.
 
 # C code
 Now we can access the symbol from C or assembly and use it to read from and write to the registers. We are going to implement a standard setup with a device structure and a global variable in C.
