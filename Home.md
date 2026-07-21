@@ -18,7 +18,7 @@ There has been an ongoing effort to build a fully-fledged C compiler targeting C
 
 ### Features
 
-The compiler/LLVM backend has the following notable features:
+The C compiler has the following notable features:
 - two target triples with different compilation drivers
   - `cdm-cocas` - uses Cocas for assembling and linking under the hood, compatible with existing projects
   - `cdm` - independent from Cocas, uses common formats (GNU assembly, ELF objects), much more flexible
