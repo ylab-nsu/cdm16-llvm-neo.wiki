@@ -147,6 +147,7 @@ LDFLAGS :=
 
 C_SOURCES := main.c
 ASM_SOURCES :=
+LD_SCRIPTS :=
 
 C_OBJECTS := $(C_SOURCES:%=$(BUILD_DIR)/obj/%.o)
 C_DEPS := $(C_SOURCES:%=$(BUILD_DIR)/obj/%.d)
@@ -160,7 +161,7 @@ all: $(TARGET_IMAGE)
 $(TARGET_IMAGE): $(TARGET_BINARY)
 	$(OBJCOPY) -O logisim $< $@
 
-$(TARGET_BINARY): $(C_OBJECTS) $(ASM_OBJECTS)
+$(TARGET_BINARY): $(C_OBJECTS) $(ASM_OBJECTS) $(LD_SCRIPTS)
 	$(CC) $(CFLAGS) $(LDFLAGS) $(TARGET_ARCH) -o $@ $^
 
 $(C_OBJECTS): $(BUILD_DIR)/obj/%.o: src/%
