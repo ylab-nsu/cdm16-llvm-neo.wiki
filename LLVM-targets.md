@@ -39,25 +39,8 @@ llvm-objcopy-cdm -O binary LINKER_OUTPUT.elf MEMORY_IMAGE.bin
 Unlike Cocas, LLVM LLD does not support absolute sections (`asect` directives). In fact, there is no distinction between "absolute" and "relocatable" sections. 
 Section placement is controlled via [linker scripts](https://ftp.gnu.org/old-gnu/Manuals/ld-2.9.1/html_chapter/ld_3.html).
 
-The target provides a default linker script that places the interrupt vector table (IVT) at the start of the address space and code/data sections after the IVT.
-The range of addresses used for placing non-IVT sections can be controlled with special symbols in additional linker scripts (passed without `-T`).
-This is useful for reserving address ranges for memory-mapped I/O (MMIO).
-| Symbol       | Default value                                                           | Description                                           |
-| ------------ | ----------------------------------------------------------------------- | ----------------------------------------------------- |
-| `RAM_ORIGIN` | `0x100` for von Neumann, <br> `0x0` for Harvard (see [[Memory models]]) | Starting address for non-IVT sections                 |
-| `RAM_LENGTH` | `64K-RAM_ORIGIN`                                                        | Length of the address range used for non-IVT sections |
-
-Both values must be multiples of 2. 
-Regular symbols can also be assigned a value directly in a linker script. This is useful for MMIO, to map a register to a specific fixed address in memory.
-
-The default linker script requires several sections to be defined and have a specific size:
-| Section             | Size     | Description                                  |
-| ------------------- | -------- | -------------------------------------------- |
-| `.ivt.reset_vector` | 4 bytes  | Reset vector, placed at address `0x0`        |
-| `.ivt.exceptions`   | 16 bytes | 4 exception vectors, placed at address `0x4` |
-
-These sections are normally provided by `crt0.o` from the standard library (see [[Standard library]]).
-If you disable `crt0.o` with the `-nostartfiles` compiler flag, you'll need to define these sections yourself or use a custom linker script with `-T`.
+The target provides a few default linker scripts that place the interrupt vector table (IVT) at the start of the address space, followed by code/data sections. These scripts are designed to be used with `crt0.o`. If you decide to replace one, you will likely need to replace the other.
+For more information on the default linker scripts, refer to [[Default linker scripts]]. For more information on `crt0`, see [Standard library](Standard-library#3-crt0).
 
 ## 2.3 Assembly
 Assembly code can be compiled directly with Clang or with the dedicated `llvm-mc-cdm` tool.
