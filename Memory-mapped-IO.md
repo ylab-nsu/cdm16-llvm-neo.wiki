@@ -53,7 +53,7 @@ RAM_ORIGIN = 0x110;
 UART = 0x10d;
 ```
 
-In the Makefile, add `memory.ld` to the variable `LD_SCRIPTS`, which holds the list of linker scripts passed to Clang during the final linking stage.
+In the Makefile, add `memory.ld` to the variable `LD_SCRIPTS`, which holds the list of linker scripts passed to Clang alongside object files during the final linking stage.
 ```Makefile
 LD_SCRIPTS := memory.ld
 ```
