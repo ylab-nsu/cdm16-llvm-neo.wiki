@@ -4,7 +4,8 @@
 - [[Memory models]]
 - [[ISA extensions]]
 - [[Standard library]]
-- [[Platform headers]]
+- [[C API headers]]
+- [[Default linker scripts]]
 - [[CDM ABI]]
 
 ### Guides
