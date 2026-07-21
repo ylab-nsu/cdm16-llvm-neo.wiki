@@ -26,9 +26,9 @@ The linker scripts also recognize the following sections:
 | ------------------------ | ------------------------------------- |
 | `.text`, `.text.*`       | Program code                          |
 | `.progmem`, `.progmem.*` | Program memory constants              |
-| `.data`, `.data*`        | Non-zero-initialized data             |
-| `.rodata`, `.rodata*`    | Non-zero-initialized data (read only) |
-| `.bss`, `.bss*`          | Zero-initialized data                 |
+| `.data`, `.data.*`       | Non-zero-initialized data             |
+| `.rodata`, `.rodata.*`   | Non-zero-initialized data (read only) |
+| `.bss`, `.bss.*`         | Zero-initialized data                 |
 
 > [!NOTE]
 > When using `-mmem-model=vonNeumann`, `.progmem` sections are placed in RAM.
