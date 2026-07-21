@@ -5,14 +5,14 @@ Built-in macros and definitions.
 #define __CDM__
 ```
 
-Defined automatically when compiling a source file for `cdm-cocas` or `cdm` target.
+Defined automatically when compiling for the  `cdm-cocas` or the `cdm` target.
 
 ## `__COCAS__` macro
 ```c
 #define __COCAS__
 ```
 
-Defined automatically when compiling a source file for the `cdm-cocas` target.
+Defined automatically when compiling for the `cdm-cocas` target.
 
 ## `__VON_NEUMANN__` macro
 ```c
@@ -59,7 +59,7 @@ __attribute__((noreturn)) void _double_fault(void);        // 0xDED4
 
 These functions are called when a hardware exception is triggered. 
 
-Default behavior: `0xDEDX` is loaded into `r0` (where X is the exception number) and the processor is halted.
+Default behavior: `0xDEDY` is loaded into `r0` (where Y is the exception number) and the processor is halted.
 
 The functions can be re-defined to override this behavior:
 - `_exception_handler` - exception handler used in absence of a specific exception handler (any of the below)
@@ -67,9 +67,6 @@ The functions can be re-defined to override this behavior:
 - `_unaligned_pc` - unaligned program counter register (PC)
 - `_invalid_inst` - invalid instruction
 - `_double_fault` - double fault
-
-> [!IMPORTANT]
-> Must not return.
 
 ## `_interrupt_handler()` function
 ```c
@@ -83,7 +80,7 @@ ISR void _interrupt_handler(void);
 
 This functon is called when handling an interrupt without a specific handler attached to it.
 
-Default behavior: `0xDED0` is loaded into `r0` and the processor is halted. The function can be re-defined to override this behavior.
+Default behavior: `0xDED0` is loaded into `r0`, and the processor halts. The function can be re-defined to override this behavior.
 
 ## `main()` function
 ```c
