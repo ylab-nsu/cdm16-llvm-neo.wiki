@@ -39,7 +39,9 @@ llvm-objcopy-cdm -O binary LINKER_OUTPUT.elf MEMORY_IMAGE.bin
 Unlike Cocas, LLVM LLD does not support absolute sections (`asect` directives). In fact, there is no distinction between "absolute" and "relocatable" sections. 
 Section placement is controlled via [linker scripts](https://ftp.gnu.org/old-gnu/Manuals/ld-2.9.1/html_chapter/ld_3.html).
 
-The target provides a few default linker scripts that place the interrupt vector table (IVT) at the start of the address space, followed by code/data sections. These scripts are designed to be used with `crt0.o`. If you decide to replace one, you will likely need to replace the other.
+The target provides a few default linker scripts used in absence of the `-T` option. These scripts place the interrupt vector table (IVT) at the start of the address space, then code and data sections.
+
+The default linker scripts are designed to be used with `crt0.o`. If you decide to replace one, you will likely need to replace the other.
 For more information, see [[Default linker scripts]] and [Standard library](Standard-library#3-crt0).
 
 ## 2.3 Assembly
