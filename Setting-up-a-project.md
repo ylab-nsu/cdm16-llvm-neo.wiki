@@ -195,6 +195,9 @@ You can also delete the build artifacts with the following command:
 make clean
 ```
 
+> [!NOTE]
+> Writing Makefiles is a fairly broad topic and is not covered in this guide. To understand how to write Makefiles by yourself, check out [Makefile Tutorial by Example](https://makefiletutorial.com/).
+
 When you're done setting up the project, create a Git commit:
 ```sh
 git add .
