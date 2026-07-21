@@ -57,7 +57,7 @@ The default linker script requires several sections to be defined and have a spe
 | `.ivt.exceptions`   | 16 bytes | 4 exception vectors, placed at address `0x4` |
 
 These sections are normally provided by `crt0.o` from the standard library (see [[Standard library]]).
-If you disable `crt0.o` with the `-nostartfiles` compiler flag, you'll need to define these sections yourself or use a custom linker script with `-t`.
+If you disable `crt0.o` with the `-nostartfiles` compiler flag, you'll need to define these sections yourself or use a custom linker script with `-T`.
 
 ## 2.3 Assembly
 Assembly code can be compiled directly with Clang or with the dedicated `llvm-mc-cdm` tool.
