@@ -93,7 +93,7 @@ ASM_SOURCES := ivt.asm
 > With this configuration, `interrupt_service_routine` is mapped to interrupt vector 5. This is the first index available for application-specific interrupts. Keep this in mind when writing your program and designing your Logisim circuit.
 
 ## ELF target (`--target=cdm`)
-The steps are significantly simpler for the ELF target, because we do not need to redefine the entire IVT. Of course, you can still do this, but you will likely also need to replace the default linker script. See [LLVM targets](LLVM-targets#22-section-placement) and [Standard library](Standard-library#3-crt0).
+The steps are significantly simpler for the ELF target, because we do not need to redefine the entire IVT. Of course, you can still do this, but you will likely also need to replace the default linker script. See [[Default linker scripts]] and [`crt0`](Standard-library#3-crt0) in [[Standard Library]].
 
 Inside your `main.c` file (or any other C file), use the `INTERRUPT_VECTORS` macro from `<cdm/ivt.h>` as follows:
 ```c
