@@ -53,16 +53,13 @@ RAM_ORIGIN = 0x110;
 UART = 0x10d;
 ```
 
-In the Makefile, create a new variable named `LD_SCRIPTS` for the list of linker scripts used during the final linking stage. Add `memory.ld` to the list. Then, add `$(LD_SCRIPTS)` to the prerequisite section of the ELF binary target:
+In the Makefile, add `memory.ld` to the variable `LD_SCRIPTS`, which holds the list of linker scripts passed to Clang during the final linking stage.
 ```Makefile
 LD_SCRIPTS := memory.ld
-
-$(TARGET_BINARY): $(C_OBJECTS) $(ASM_OBJECTS) $(LD_SCRIPTS)
-	$(CC) $(CFLAGS) $(LDFLAGS) $(TARGET_ARCH) -o $@ $^
 ```
 
 > [!NOTE]
-> We intentionally pass the linker script without `-T` here to tell Clang and the linker to treat it as an implicit linker script, augmenting the default script rather than replacing it.
+> The linker script is intentionally passed without `-T` to tell Clang and the linker to treat it as an implicit linker script, augmenting the default script rather than replacing it.
 
 # C code
 Now we can access the symbol from C or assembly and use it to read from and write to the registers. We are going to implement a standard setup with a device structure and a global variable in C.
