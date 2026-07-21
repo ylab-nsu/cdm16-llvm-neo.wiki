@@ -1,7 +1,7 @@
 <table>
   <tr>
     <td>
-      <img src="./palm_treeguard.png" height="128" align=left/>
+      <img src="./palm_treeguard.png" height="128"/>
     </td>
     <td>
       <h3>Welcome to the CDM-16 LLVM wiki!</h3>
