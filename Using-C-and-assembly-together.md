@@ -49,6 +49,33 @@ ASM_SOURCES := algorithm/arith.asm
 
 That's it. The steps are the same for both targets. For the ELF target, the contents of `arith.asm` would be slightly different. See [[LLVM targets]] for information on syntax differences.
 
+<details>
+<summary>
+Assembly code for ELF target
+</summary>
+
+```asm
+.section .text.mul_i16, "ax", @progbits
+
+.global mul_i16
+mul_i16:
+    ldi r2, 0
+    cmp r1, 0
+    bz mul_i16_end
+mul_i16_loop_body:
+    shr r1
+    bcc mul_i16_skip_add
+    add r0, r2, r2
+mul_i16_skip_add:
+    shl r0
+    cmp r1, 0
+    bnz mul_i16_loop_body
+mul_i16_end:
+    move r2, r0
+    rts
+```
+</details>
+
 # Inline assembly
 Another way to include assembly code in a C project is by integrating assembly snippets directly in C code with *inline assembly blocks*.
 
