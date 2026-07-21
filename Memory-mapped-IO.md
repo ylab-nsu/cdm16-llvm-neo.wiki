@@ -18,9 +18,11 @@ In this guide, we will control a [Logisim UART](https://github.com/cdm-processor
 
 Writing to the TX register puts a byte into the transmit queue. Reading from the RX register removes a byte from the receive queue (reads are destructive). Bit 0 (LSB) of the flags register indicates that a telnet connection is established. Bit 1 of the flags register indicates that there are bytes available in the receive queue.
 
-We will bind the symbol `UART` to the base address of the UART component. `UART+0` will be the flags register, and `UART+1` will be RX/TX. We will use this symbol as a global variable in C. The steps to do this vary depending on the target used (see [[LLVM targets]]).
 
 # Binding a symbol to an absolute address
+
+We are going to bind the symbol `UART` to the base address of the UART component. `UART+0` will be the flags register, and `UART+1` will be RX/TX. We will use this symbol as a global variable in C. The steps to do this vary depending on the target used (see [[LLVM targets]]).
+
 ## Cocas target (`--target=cdm-cocas`)
 On the Cocas target, we are going to use a dummy absolute section at the address of our UART component. `UART` is going to point at the beginning of this section.
 
