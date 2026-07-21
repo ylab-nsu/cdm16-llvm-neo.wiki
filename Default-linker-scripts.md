@@ -5,10 +5,10 @@
 
 The `cdm` target provides two default linker scripts. When the user does not pass a custom linker script with the `-T` option, one of these scripts is used, depending on the memory model used (see [[Memory models]]).
 
-| Memory model | Linker script                 |
-| ------------ | ----------------------------- |
-| von Neumann  | `ldscripts/cdm-vonNeumann.ld` |
-| Harvard      | `ldscripts/cdm-harvard.ld`    |
+| Linker script                 | Memory model |
+| ----------------------------- | ------------ |
+| `ldscripts/cdm-vonNeumann.ld` | von Neumann  |
+| `ldscripts/cdm-harvard.ld`    | Harvard      |
 
 The von Neumann script uses matching VMA and LMA values for all sections. The Harvard script sets the VMA of `.data`, `.rodata` and `.bss` starting at address 0 and physically places them after `.text` and `.progmem`.
 
