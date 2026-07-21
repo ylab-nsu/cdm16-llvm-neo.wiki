@@ -4,7 +4,7 @@ In this guide you will learn how to include assembly code in your C projects.
 This guide assumes that you have a project set up as described in [[Setting up a project]].
 
 # Introduction
-Some code, like task switching, is just impossible to write in C, and has to be written in assembly. Even when it's not strictly necessary, it is often useful to rewrite C code in assembly to improve performance.
+Some code, like task switching, is impossible to write in C, and has to be written in assembly. Even when it's not strictly necessary, it is often useful to rewrite C code in assembly to improve performance.
 
 Suppose that we have a software multiplication algorithm written in Cocas assembly that we want to use in our C project:
 ```asm
