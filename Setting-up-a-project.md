@@ -109,6 +109,7 @@ TARGET_IMAGE := $(BUILD_DIR)/$(IMAGE_NAME)
 all: $(TARGET_IMAGE)
 
 $(TARGET_IMAGE): $(C_OBJECTS) $(ASM_OBJECTS)
+	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(LDFLAGS) $(TARGET_ARCH) -o $@ $^
 
 $(C_OBJECTS): $(BUILD_DIR)/obj/%.obj: src/%
@@ -159,9 +160,11 @@ TARGET_BINARY := $(basename $(TARGET_IMAGE)).elf
 all: $(TARGET_IMAGE)
 
 $(TARGET_IMAGE): $(TARGET_BINARY)
+	@mkdir -p $(dir $@)
 	$(OBJCOPY) -O logisim $< $@
 
 $(TARGET_BINARY): $(C_OBJECTS) $(ASM_OBJECTS) $(LD_SCRIPTS)
+	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(LDFLAGS) $(TARGET_ARCH) -o $@ $^
 
 $(C_OBJECTS): $(BUILD_DIR)/obj/%.o: src/%
