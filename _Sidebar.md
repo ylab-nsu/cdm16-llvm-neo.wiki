@@ -4,7 +4,7 @@
 - [[Memory models]]
 - [[ISA extensions]]
 - [[Standard library]]
-- [[Architecture-specific C headers]]
+- [[Architecture specific C headers]]
 - [[Default linker scripts]]
 - [[CDM ABI]]
 
