@@ -3,11 +3,14 @@
 
 # 1 Introduction
 
-The `cdm` target provides two default linker scripts: 
-- `ldscripts/cdm-vonNeumann.ld`
-- `ldscripts/cdm-harvard.ld`
+The `cdm` target provides two default linker scripts. When the user does not pass a custom linker script with the `-T` option, one of these scripts is used, depending on the memory model used (see [[Memory models]]).
 
-When the user does not pass a custom linker script with the `-T` option, one of these scripts is used, depending on the memory model used (see [[Memory models]]). The von Neumann script uses matching VMA and LMA values for all sections. The Harvard script sets the VMA of `.data`, `.rodata` and `.bss` starting at address 0 and physically places them after `.text` and `.progmem`.
+| Memory model | Linker script                 |
+| ------------ | ----------------------------- |
+| von Neumann  | `ldscripts/cdm-vonNeumann.ld` |
+| Harvard      | `ldscripts/cdm-harvard.ld`    |
+
+The von Neumann script uses matching VMA and LMA values for all sections. The Harvard script sets the VMA of `.data`, `.rodata` and `.bss` starting at address 0 and physically places them after `.text` and `.progmem`.
 
 # 2 Sections
 Both scripts automatically verify and place the interrupt vector table. The IVT consists of three sections with known names. These sections must have specific sizes.
