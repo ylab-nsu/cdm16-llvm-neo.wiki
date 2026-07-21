@@ -21,7 +21,7 @@ Writing to the TX register puts a byte into the transmit queue. Reading from the
 We will bind the symbol `UART` to the base address of the UART component. `UART+0` will be the flags register, and `UART+1` will be RX/TX. We will use this symbol as a global variable in C. The steps to do this vary depending on the target used (see [[LLVM targets]]).
 
 # Binding a symbol to an absolute address
-### Cocas target (`--target=cdm-cocas`)
+## Cocas target (`--target=cdm-cocas`)
 On the Cocas target, we are going to use a dummy absolute section at the address of our UART component. `UART` is going to point at the beginning of this section.
 
 Create a new file named `uart.asm` in `src` with the following contents:
@@ -41,7 +41,7 @@ C_SOURCES := # <existing C sources>
 ASM_SOURCES := uart.asm # <existing ASM sources>
 ```
 
-### ELF target (`--target=cdm`)
+## ELF target (`--target=cdm`)
 Absolute sections (`asect`) are not supported in ELF. All sections act as relocatable sections (`rsect`). You cannot set the load address of a section in assembly. Instead, section placement is controlled by [linker scripts](https://ftp.gnu.org/old-gnu/Manuals/ld-2.9.1/html_chapter/ld_3.html#SEC6).
 
 The toolchain provides a default linker script that we can extend. This script recognizes two special symbols that specify the address range the linker will use for regular sections: `RAM_ORIGIN` and `RAM_LENGTH`. By default, `RAM_ORIGIN` is set to the end of the interrupt vector table (`0x100`), and `RAM_LENGTH` is set to the maximum possible value. These symbols can be used to reserve an address range at the start and/or the end of the address space. We can also directly assign values to symbols in linker scripts.
