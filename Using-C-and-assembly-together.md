@@ -4,9 +4,9 @@ In this guide you will learn how to include assembly code in your C projects.
 This guide assumes that you have a project set up as described in [[Setting up a project]].
 
 # Introduction
-It is often useful to write performance-critical code in assembly. Some code, like task switching, is just impossible to write in C, and has to be written in assembly.
+Some code, like task switching, is just impossible to write in C, and has to be written in assembly. Even when it's not strictly necessary, it is often useful to rewrite C code in assembly to improve performance.
 
-Let's pretend that you have a software multiplication algorithm written in Cocas assembly that you want to use in your C project:
+Suppose that we have a software multiplication algorithm written in Cocas assembly that we want to use in our C project:
 ```asm
 rsect mul_i16
 
@@ -29,7 +29,7 @@ mul_i16_end:
 end.
 ```
 
-There are several ways you can go about doing so.
+There are several ways to do this.
 
 > [!NOTE]
 > This is just an example. Do not use this in your project. [`cdm-builtins`](./Standard-library) already provides a software multiplication algorithm which is called when you use the `*` operator in C.
@@ -50,7 +50,7 @@ ASM_SOURCES := algorithm/arith.asm
 That's it. The steps are the same for both targets. For the ELF target, the contents of `arith.asm` would be slightly different. See [[LLVM targets]] for information on syntax differences.
 
 # Inline assembly
-Another option you have is to include assembly snippets directly in your C code with inline assembly.
+Another way to include assembly code in a C project is by integrating assembly snippets directly in C code with *inline assembly blocks*.
 
 Define a regular C function and use an inline assembly block in its body:
 ```c
