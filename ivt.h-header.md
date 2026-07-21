@@ -55,7 +55,7 @@ Each argument of type `ivt_vector_t` (up to `INTERRUPT_COUNT` vectors) is placed
 The rest of the IVT is filled with `DEFAULT_VECTOR`.
 
 > [!IMPORTANT] 
-> Must be used **at most ONCE** in the entire application.
+> Must not be used more than once in the entire application.
 
 ## `_interrupt_handler()` function
 ```c
