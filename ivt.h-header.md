@@ -13,7 +13,7 @@ ISR void example_handler(void);
 Declares an interrupt service routine. The function must not have no parameters and `void` return type.
 
 > [!IMPORTANT] 
-> Each C function referenced in the interrupt vector table **MUST** be marked with `ISR`.
+> Each C function referenced in the interrupt vector table must be marked with `ISR`.
 
 ## `ivt_vector_t` struct
 ```c
