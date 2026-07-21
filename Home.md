@@ -14,7 +14,7 @@
 
 CDM-16 is an educational RISC processor architecture created at [Novosibirsk State University](https://nsu.ru/) for studying at the digital platforms course. The development is primarily done in the [`cdm-processors`](https://github.com/cdm-processors/) GitHub organization. The main way of programming for the CDM-16 processor is in assembly, using Cocas, an assembler/linker written in Python specifically for CDM-16. It is part of [`cdm-devkit`](https://github.com/cdm-processors/cdm-devkit), the official toolchain for the CDM family of processors.
 
-There has been an ongoing effort to build a C compiler targeting CDM-16 based on the LLVM compiler infrastructure. This project is the latest iteration.
+There has been an ongoing effort to build a fully-fledged C compiler targeting CDM-16 based on the LLVM compiler infrastructure. This project is the latest iteration.
 
 ### Features
 
