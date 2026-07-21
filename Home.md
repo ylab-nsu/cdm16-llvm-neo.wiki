@@ -1,6 +1,14 @@
-**Welcome to the CDM-16 LLVM wiki!**
-
-Here you can find general information about the project, technical details, CDM-specific API docs and some step-by-step guides.
+<table>
+  <tr>
+    <td>
+      <img src="./palm_treeguard.png" height="128" align=left/>
+    </td>
+    <td>
+      <h3>Welcome to the CDM-16 LLVM wiki!</h3>
+      <p>Here you can find general information about the project, technical details, CDM-specific API docs and some step-by-step guides.</p>
+    </td>
+  </tr>
+</table>
 
 ## What is this project
 
