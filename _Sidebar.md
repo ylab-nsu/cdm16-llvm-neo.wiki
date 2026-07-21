@@ -14,7 +14,7 @@
 - [[Memory-mapped IO]]
 - [[Interrupt handlers]]
 
-### Platform API reference
+### C API reference
 - [[Common definitions|Common-API-definitions]]
 - [[<cdm/execution.h> - program execution|execution.h-header]]
 - [[<cdm/register.h> - special registers|register.h-header]]
