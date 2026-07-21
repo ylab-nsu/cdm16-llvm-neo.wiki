@@ -16,11 +16,11 @@
 
 ### Data representation
 
-| Type                   | Representation                    |
-| ---------------------- | --------------------------------- |
-| Boolean                | `0x00` = `false`, `0x01` = `true` |
-| Signed integers        | 2's complement                    |
-| Floating point numbers | IEEE 754                          |
+| Type                   | Representation                      |
+| ---------------------- | ----------------------------------- |
+| Boolean                | `0x00` is `false`, `0x01` is `true` |
+| Signed integers        | 2's complement                      |
+| Floating point numbers | IEEE 754                            |
 
 # 2 Calling convention
 TBD
