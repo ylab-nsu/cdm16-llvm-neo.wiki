@@ -1,19 +1,39 @@
 # 1 Data types
 
-### Common type sizes and alignments
-
+### Primitive type sizes and alignments
 | Type             | Size    | Alignment |
 | ---------------- | ------- | --------- |
 | `void*`          | 2 bytes | 2 bytes   |
+| `void(*)(void)`  | 2 bytes | 2 bytes   |
 | `_Bool` (`bool`) | 1 byte  | 1 byte    |
+| `char`           | 1 byte  | 1 byte    |
 | `int`            | 2 bytes | 2 bytes   |
 | `short`          | 2 bytes | 2 bytes   |
 | `long`           | 4 bytes | 2 bytes   |
 | `long long`      | 8 bytes | 2 bytes   |
-| `_Float16`       | 2 bytes | 2 bytes   |
 | `float`          | 4 bytes | 2 bytes   |
 | `double`         | 8 bytes | 2 bytes   |
 | `long double`    | 16 bytes | 2 bytes  |
+
+### Common type definitions
+| Type          | Defined as              | Size    | Alignment |
+| ------------- | ----------------------- | ------- | --------- |
+| `size_t`      | `unsigned int`          | 2 bytes | 2 bytes   |
+| `ptrdiff_t`   | `int`                   | 2 bytes | 2 bytes   |
+| `max_align_t` | `int`                   | 2 bytes | 2 bytes   |
+| `intptr_t`    | `int`                   | 2 bytes | 2 bytes   |
+| `uintptr_t`   | `unsigned int`          | 2 bytes | 2 bytes   |
+| `intmax_t`    | `long long`             | 8 bytes | 2 bytes   |
+| `uintmax_t`   | `unsigned long long`    | 8 bytes | 2 bytes   |
+| `wchar_t`     | `long`                  | 4 bytes | 2 bytes   |
+| `wint_t`      | `long`                  | 4 bytes | 2 bytes   |
+
+### Other
+- Byte order is little-endian.
+- All primitive types at least 2 bytes large are exactly 2-byte aligned.
+- Composite types (`struct` and `union`) use the strictest alignment of their fields and are padded to alignment.
+- `enum` types use `int` as their underlying type by default.
+- Floating point types use the bit representation specified by IEEE 754.
 
 # 2 Calling convention
 TBD
