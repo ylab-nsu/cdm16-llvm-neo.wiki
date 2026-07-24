@@ -1,5 +1,5 @@
 > [!NOTE]
-> This document is not an ABI specification. It describes the compiler's current behavior which is not stable and may change in the future.
+> This document is not an ABI specification. It describes the compiler's current behavior which may change in the future.
 
 # 1 Data types
 
