@@ -7,4 +7,4 @@ The toolchain includes a set of standard CDM-specific headers:
 These headers do not require any libraries, as they only contain preprocessor definitions and `inline` functions.
 
 > [!NOTE]
-> Some of the features provided by these headers are not supported when targeting `cdm-cocas`. Check notes for individual definitions in the API reference.
+> Some of the features provided by these headers are not supported when targeting `cdm-cocas`. Check the notes for individual definitions in the API reference.
