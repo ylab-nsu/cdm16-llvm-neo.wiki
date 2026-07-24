@@ -46,4 +46,4 @@ This is useful for reserving address ranges for memory-mapped I/O (MMIO).
 | `RAM_LENGTH` | `64K-RAM_ORIGIN`                                                        | Length of the address range used for non-IVT sections |
 
 Both values must be multiples of 2. 
-Regular symbols can also be assigned a value directly in a linker script. This is useful for MMIO, to map an I/O register to a specific fixed address in memory.
+Regular symbols can also be assigned a value directly in a linker script. This is useful for MMIO, when an I/O register is mapped to a fixed address in memory.
