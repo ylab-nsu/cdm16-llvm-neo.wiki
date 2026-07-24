@@ -10,10 +10,10 @@ The `cdm` target provides two default linker scripts. When the user does not pas
 | `ldscripts/cdm-vonNeumann.ld` | von Neumann  |
 | `ldscripts/cdm-harvard.ld`    | Harvard      |
 
-The von Neumann script uses matching VMA and LMA values for all sections. The Harvard script sets the VMA of `.data`, `.rodata` and `.bss` starting at address 0 and physically places them after `.text` and `.progmem`.
+The von Neumann script uses matching VMA and LMA values for all sections. The Harvard script sets the VMA of `.data`, `.rodata` and `.bss` starting at address 0 and places them physically after `.text` and `.progmem`.
 
 # 2 Sections
-Both scripts automatically verify and place the interrupt vector table. The IVT consists of three sections with known names. These sections must have specific sizes.
+Both scripts verify and place the interrupt vector table automatically. The IVT consists of three sections with known names. These sections must have specific sizes.
 
 | Section             | Size         | Required | Description                                                      |
 | ------------------- | ------------ | -------- | ---------------------------------------------------------------- |
@@ -21,7 +21,7 @@ Both scripts automatically verify and place the interrupt vector table. The IVT 
 | `.ivt.exceptions`   | 16 bytes     | Yes      | 4 exception vectors, placed at address `0x4`                     |
 | `.ivt.interrupts`   | <= 236 bytes | No       | Application-specific interrupt vectors, placed at address `0x14` |
 
-The required sections are normally provided by `crt0.o` from the standard library (see [[Standard library]]).
+The required sections are normally provided by `crt0.o` (see [[Standard library]]).
 If you disable `crt0.o` with `-nostartfiles`, you'll have to define these sections yourself or use a custom linker script with `-T`.
 
 The linker scripts also recognize the following sections:
@@ -46,4 +46,4 @@ This is useful for reserving address ranges for memory-mapped I/O (MMIO).
 | `RAM_LENGTH` | `64K-RAM_ORIGIN`                                                        | Length of the address range used for non-IVT sections |
 
 Both values must be multiples of 2. 
-Regular symbols can also be assigned a value directly in a linker script. This is useful for MMIO, to map a register to a specific fixed address in memory.
+Regular symbols can also be assigned a value directly in a linker script. This is useful for MMIO, to map an I/O register to a specific fixed address in memory.
