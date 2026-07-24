@@ -44,7 +44,7 @@ Register usage:
 - Caller-saved: `r0`, `r1`, `r2`, `r3`, processor status (PS)
 - Callee-saved: `r4`, `r5`, `r6`, `r7` (`fp`), stack pointer (SP)
 
-Parameters and return values:
+Parameters:
 - The first 4 GPRs (`r0`..`r3`) are used for passing function parameters.
   - Parameter order matches the numeric order of the registers.
 - If there are not enough registers, the words that don't fit are placed on the stack.
@@ -57,6 +57,7 @@ Parameters and return values:
   - 8-byte types are passed in 4 consecutive words (low to high).
   - 16-byte types are passed in 8 consecutive words (low to high).
 - Composite types (arrays, structs, unions) are passed indirectly (by reference). The callee must not modify the pointed-to data.
-- Return values:
-  - Scalar types with sizes ≤ 8 bytes are returned in `r0`..`r3` (low to high).
-  - Large scalar types and composite types: the caller allocates a 2-byte aligned buffer for the return value and passes a pointer to this buffer in `r0` as an implicit first parameter. All visible parameters are shifted one position right.
+
+Return values:
+- Scalar types with sizes ≤ 8 bytes are returned in `r0`..`r3` (low to high).
+- Large scalar types and composite types: the caller allocates a 2-byte aligned buffer for the return value and passes a pointer to this buffer in `r0` as an implicit first parameter. All visible parameters are shifted one position right.
