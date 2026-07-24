@@ -1,3 +1,6 @@
+> [!NOTE]
+> This document is not an ABI *specification*. It describes the compiler's current behavior that may change in the future.
+
 # 1 Data types
 
 ### Primitive type sizes and alignments
