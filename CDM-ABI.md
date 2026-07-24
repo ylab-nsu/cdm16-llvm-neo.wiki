@@ -4,19 +4,19 @@
 # 1 Data types
 
 ### Primitive type sizes and alignments
-| Type             | Size    | Alignment |
-| ---------------- | ------- | --------- |
-| `void*`          | 2 bytes | 2 bytes   |
-| `void(*)(void)`  | 2 bytes | 2 bytes   |
-| `_Bool` (`bool`) | 1 byte  | 1 byte    |
-| `char`           | 1 byte  | 1 byte    |
-| `int`            | 2 bytes | 2 bytes   |
-| `short`          | 2 bytes | 2 bytes   |
-| `long`           | 4 bytes | 2 bytes   |
-| `long long`      | 8 bytes | 2 bytes   |
-| `float`          | 4 bytes | 2 bytes   |
-| `double`         | 8 bytes | 2 bytes   |
-| `long double`    | 16 bytes | 2 bytes  |
+| Type                                           | Size    | Alignment |
+| ---------------------------------------------- | ------- | --------- |
+| `void*`                                        | 2 bytes | 2 bytes   |
+| `void(*)(void)`                                | 2 bytes | 2 bytes   |
+| `_Bool` <br> `bool`                            | 1 byte  | 1 byte    |
+| `singed char` <br> `unsigned char` <br> `char` | 1 byte  | 1 byte    |
+| `unsigned int` <br> `int`                      | 2 bytes | 2 bytes   |
+| `unsigned short` <br> `short`                  | 2 bytes | 2 bytes   |
+| `unsigned long` <br> `long`                    | 4 bytes | 2 bytes   |
+| `unsigned long long` <br> `long long`          | 8 bytes | 2 bytes   |
+| `float`                                        | 4 bytes | 2 bytes   |
+| `double`                                       | 8 bytes | 2 bytes   |
+| `long double`                                  | 16 bytes | 2 bytes  |
 
 ### Common type definitions
 | Type          | Defined as              | Size    | Alignment |
