@@ -4,7 +4,7 @@ The toolchain includes a set of standard libraries linked with each executable b
 - `crt0` - default interrupt vector table (IVT), startup code
 - `cdm-builtins` - software implementations of common operations with no hardware support
 
-These can be fully or partially disabled with Clang linker options:
+These can be fully or partially disabled using Clang linker options:
 - `-nostdlib` - disable ALL implicitly linked libraries
 - `-nodefaultlibs` - disable `libc` and `cdm-builtins`, but keep `crt0`
 - `-nostartfiles` - disable `crt0`
@@ -31,7 +31,7 @@ It supports the following headers:
 > - Heap allocation (`malloc` from `<stdlib.h>`) is **NOT** supported.
 
 > [!WARNING]
-> By default, the compiler generates calls to `memcpy`, `memmove` and `memset`. If you disable `libc`, you'll have to implement these functions yourself.
+> By default, the compiler generates calls to `memcpy`, `memmove` and `memset`. If you disable `libc`, you will have to implement these functions yourself. Similarly, if you disable `cdm-builtins`, you will have to provide your own implementations for the software arithmetic functions.
 
 # 3 `crt0`
 This library provides an interrupt vector table with a default reset vector and exception handlers. Unlike other libraries, it is a plain object file, because it needs to be linked unconditionally.
@@ -40,14 +40,14 @@ The startup vector initializes the stack pointer (`SP`) and the frame pointer (`
 
 The default exception handler functions put a code into `r0` and halt the processor. This behavior can be overridden when compiling for the `cdm` target. For more info, see [the API reference](Common-API-definitions#exception-handler-functions).
 
-You can add application-specific interrupt handlers using the [`INTERRUPT_VECTORS`](ivt.h-header#interrupt_vectors-macro) macro when compiling with `--target=cdm`.
+You can add application-specific interrupt handlers using the [`INTERRUPT_VECTORS`](ivt.h-header#interrupt_vectors-macro) macro when using the `cdm` target.
 
 > [!NOTE]
 > Due to limitations of Cocas, it not possible to partially overwrite the IVT (i.e. add custom interrupt handlers or replace the default exception handlers) when targeting `cdm-cocas`.
 > If you want to use interrupts in a Cocas-based project, you must define a custom IVT in assembly with `asect 0` and disable `crt0` with `-nostartfiles`.
 
 # 4 `cdm-builtins`
-The builtins library provides functions that implement various operations that cannot be implemented as hardware instructions. Calls to these functions are emitted by the compiler (e.g., when you use `%` operator in C). You can disable `cdm-builtins` to provide your own implementations (e.g., with hardware acceleration).
+The builtins library provides functions that implement various missing hardware instructions. Calls to these functions are emitted by the compiler (e.g., when you use `%` operator in C). You can disable `cdm-builtins` to provide your own implementations (e.g., with hardware acceleration).
 
 Currently, `cdm-builtins` provides:
 - `__mulhi3`, `__mulsi3`, `__muldi3` - multiplication (16, 32, 64-bit)
@@ -58,4 +58,4 @@ Currently, `cdm-builtins` provides:
 - `__umodhi3`, `__umodsi3`, `__umoddi3` - unsigned remainder (16, 32, 64-bit)
 - `__adddi3`, `__subdi3`, `__negdi2` - 64-bit addition, subtraction and arithmetic negation
 
-These functions have the same semantics and signatures as in GCC's `libgcc` and LLVM's `compiler-rt`. See [the GCC docs](https://gcc.gnu.org/onlinedocs/gccint/Integer-library-routines.html) for more info.
+These functions have the same semantics and signatures as in GCC's `libgcc` and LLVM's `compiler-rt`. See [the GCC docs](https://gcc.gnu.org/onlinedocs/gccint/Integer-library-routines.html) for more information.
