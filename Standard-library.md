@@ -31,7 +31,7 @@ It supports the following headers:
 > - Heap allocation (`malloc` from `<stdlib.h>`) is **NOT** supported.
 
 > [!WARNING]
-> By default, the compiler generates calls to `memcpy`, `memmove` and `memset`. If you disable `libc`, you will have to implement these functions yourself. Similarly, if you disable `cdm-builtins`, you will have to provide your own implementations for the software arithmetic functions.
+> By default, the compiler generates calls to `memcpy`, `memmove` and `memset`. If you disable `libc`, you will have to implement these functions yourself. Similarly, if you disable `cdm-builtins`, you will have to provide your own implementations of software arithmetic functions.
 
 # 3 `crt0`
 This library provides an interrupt vector table with a default reset vector and exception handlers. Unlike other libraries, it is a plain object file, because it needs to be linked unconditionally.
