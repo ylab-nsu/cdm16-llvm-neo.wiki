@@ -37,7 +37,7 @@
 
 # 2 Calling convention
 Register usage:
-- Caller-saved: `r0`, `r1`, `r2`, `r3`
-- Callee-saved: `r4`, `r5`, `r6`, `r7` (`fp`)
+- Caller-saved: `r0`, `r1`, `r2`, `r3`, processor status register (PSR)
+- Callee-saved: `r4`, `r5`, `r6`, `r7` (`fp`), stack pointer (SP)
 
 TBD
