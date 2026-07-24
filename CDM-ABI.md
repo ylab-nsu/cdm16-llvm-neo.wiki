@@ -32,7 +32,7 @@
 | `wint_t`      | `long`                  | 4 bytes | 2 bytes   |
 
 ### Other
-- Byte order is little-endian.
+- Byte and word order is little-endian.
 - All primitive types at least 2 bytes large are exactly 2-byte aligned.
 - Composite types (`struct` and `union`) use the strictest alignment of their fields and are padded to alignment.
 - `enum` types use `int` as their underlying type by default.
