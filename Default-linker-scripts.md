@@ -1,5 +1,5 @@
 > [!NOTE]
-> This document is irrelevant to the `cdm-cocas` target, because it uses Cocas for linking, which does not support linker scripts. See [[LLVM targets]].
+> The contents of this document are irrelevant to the `cdm-cocas` target, because it uses Cocas for linking, which does not support linker scripts. See [[LLVM targets]].
 
 # 1 Introduction
 
