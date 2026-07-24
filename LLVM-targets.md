@@ -7,7 +7,7 @@ The C compiler recognizes two CDM-16 target triples. They differ in the programs
 | `cdm`               | `cdm-unknown-unknown-unknown` | Built-in LLVM assembler | LLVM LLD | GNU/AT&T        | ELF (32-bit)            |
 | `cdm-cocas`         | `cdm-unknown-unknown-cocas`   | Cocas                   | Cocas    | Cocas syntax    | Cocas text-based format |
 
-By default, when `--target=` is not passed to Clang, `cdm-cocas` is used.
+The default target is `cdm-cocas`.
 
 > [!NOTE]
 > The two targets use incompatible assembly and object formats. This means that assembly code and libraries made for different targets cannot be used in the same project.
