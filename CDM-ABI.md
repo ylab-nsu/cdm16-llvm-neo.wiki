@@ -36,4 +36,8 @@
 - Floating point types use the bit representation specified by IEEE 754.
 
 # 2 Calling convention
+Register usage:
+- Caller-saved: `r0`, `r1`, `r2`, `r3`
+- Callee-saved: `r4`, `r5`, `r6`, `r7` (`fp`)
+
 TBD
