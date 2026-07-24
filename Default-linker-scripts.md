@@ -3,7 +3,7 @@
 
 # 1 Introduction
 
-The `cdm` target provides two default linker scripts. When the user does not pass a custom linker script with the `-T` option, one of these scripts is used, depending on the memory model used (see [[Memory models]]).
+The `cdm` target provides two default linker scripts. When the user does not pass a custom linker script with the `-T` option, one of these scripts is used, depending on the memory model (see [[Memory models]]).
 
 | Linker script                 | Memory model |
 | ----------------------------- | ------------ |
