@@ -2,7 +2,7 @@
 The toolchain includes a set of standard libraries linked with each executable by default:
 - `libc` - C standard library functions, [freestanding subset](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf#page=22)
 - `crt0` - default interrupt vector table (IVT), startup code
-- `cdm-builtins` - software implementations for missing hardware instructions
+- `cdm-builtins` - software implementations of missing hardware instructions
 
 These can be fully or partially disabled using Clang linker options:
 - `-nostdlib` - disable ALL implicitly linked libraries
