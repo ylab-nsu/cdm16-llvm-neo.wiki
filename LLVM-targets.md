@@ -1,13 +1,13 @@
 # 1 Introduction
 
-The C compiler recognizes two CDM-16 target triples. They differ in the programs used for assembling and linking.
+The C compiler supports two CDM-16 target triples. They differ in the programs used for assembling and linking.
 
 | Short target triple | Full target triple            | Asembler                | Linker   | Assembly syntax | Object format           |
 | ------------------- | ----------------------------- | ----------------------- | -------- | --------------- | ----------------------- |
 | `cdm`               | `cdm-unknown-unknown-unknown` | Built-in LLVM assembler | LLVM LLD | GNU/AT&T        | ELF (32-bit)            |
 | `cdm-cocas`         | `cdm-unknown-unknown-cocas`   | Cocas                   | Cocas    | Cocas syntax    | Cocas text-based format |
 
-The default target is `cdm-cocas`.
+The default target triple is `cdm-cocas`.
 
 > [!NOTE]
 > The two targets use incompatible assembly and object formats. This means that assembly code and libraries made for different targets cannot be used in the same project.
@@ -22,7 +22,7 @@ clang-cdm --target=cdm # ...
 The `cdm` target (also referred to as "the ELF target") is more feature-rich compared to `cdm-cocas`, but is not compatible with existing Cocas code. It is recommended for new projects.
 
 ## 2.1 Linker output format
-By default, the C compiler produces an ELF object file as its final output. An ELF file needs to be converted to a hex text-based format before it can be used as a RAM/ROM image in Logisim. 
+By default, the C compiler produces an ELF object file as its final output. An ELF file needs to be converted to a hex text-based format before it can be used as a RAM/ROM image in Logisim.
 This can be done with the `llvm-objcopy-cdm` tool included in the toolchain.
 
 Use the `-O logisim` option to produce a Logisim memory image:
@@ -30,18 +30,18 @@ Use the `-O logisim` option to produce a Logisim memory image:
 llvm-objcopy-cdm -O logisim LINKER_OUTPUT.elf MEMORY_IMAGE.img
 ```
 
-Alternatively, `-O binary` can be used to produce a raw binary image:
+Alternatively, use `-O binary` to produce a raw binary image:
 ```sh
 llvm-objcopy-cdm -O binary LINKER_OUTPUT.elf MEMORY_IMAGE.bin
 ```
 
 ## 2.2 Section placement
 Unlike Cocas, LLVM LLD does not support absolute sections (`asect` directives). In fact, there is no distinction between "absolute" and "relocatable" sections. 
-Section placement is controlled via [linker scripts](https://ftp.gnu.org/old-gnu/Manuals/ld-2.9.1/html_chapter/ld_3.html).
+Section placement is controlled by [linker scripts](https://ftp.gnu.org/old-gnu/Manuals/ld-2.9.1/html_chapter/ld_3.html).
 
-The target provides a few default linker scripts used in absence of the `-T` option. These scripts place the interrupt vector table (IVT) at the start of the address space, then code and data sections.
+The target provides a few default linker scripts used in absence of the `-T` option. These scripts place the interrupt vector table (IVT) at the start of the address space, followed by code and data sections.
 
-The default linker scripts are designed to be used with `crt0.o`. If you decide to replace one, you will likely need to replace the other.
+The default linker scripts are designed to be used together with `crt0.o`. If you decide to replace one, you will likely need to replace the other.
 For more information, see [[Default linker scripts]] and [Standard library](Standard-library#3-crt0).
 
 ## 2.3 Assembly
