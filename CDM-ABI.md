@@ -3,7 +3,7 @@
 
 # 1 Data types
 
-### Primitive type sizes and alignments
+### Scalar type sizes and alignments
 | Type                                           | Size    | Alignment |
 | ---------------------------------------------- | ------- | --------- |
 | `void*`                                        | 2 bytes | 2 bytes   |
@@ -33,8 +33,8 @@
 
 ### Other
 - Byte and word order is little-endian.
-- All primitive types at least 2 bytes large are exactly 2-byte aligned.
-- Composite types (`struct` and `union`) use the strictest alignment of their fields and are padded to alignment.
+- All scalar types at least 2 bytes large are exactly 2-byte aligned.
+- Aggregate types (structures and arrays) and unions use the strictest alignment of their fields and are padded to alignment.
 - `enum` types use `int` as their underlying type by default.
 - Floating point types use the bit representation specified by IEEE 754.
 
@@ -50,13 +50,13 @@ Parameters:
   - The caller always reserves an 8-byte space at the top of the stack. This space if used by the callee for spilling register parameters if the function is variadic.
   - The first word that doesn't fit is placed below the reserved bytes on the stack (`SP+8` from the caller's perspective). The next word is placed below the first one (at a higher address, since the stack grows downwards), etc.
   - If a parameter consists of multiple words, it can be split between registers and stack slots.
-- Primitive types are passed directly:
+- Scalar types are passed directly:
   - 1- and 2-byte  types are passed in one word (register or stack slot).
   - 4-byte types are passed in 2 consecutive words (low to high).
   - 8-byte types are passed in 4 consecutive words (low to high).
   - 16-byte types are passed in 8 consecutive words (low to high).
-- Composite types (arrays, structs, unions) are passed indirectly (by reference). The callee must not modify the pointed-to data.
+- Aggregate types and unions are passed indirectly (by reference). The callee must not modify the pointed-to data.
 
 Return values:
-- Primitive types with sizes ≤ 8 bytes are returned in `r0`..`r3` (low to high).
-- Large primitive types and composite types: the caller allocates a 2-byte aligned buffer for the return value and passes a pointer to this buffer in `r0` as an implicit first parameter. All visible parameters are shifted one position right.
+- Scalar types with sizes ≤ 8 bytes and pointers are returned in `r0`..`r3` (low to high).
+- Large scalar types, aggregate types and unions: the caller allocates a 2-byte aligned buffer for the return value and passes a pointer to this buffer in `r0` as an implicit first parameter. All visible parameters are shifted one position right.
