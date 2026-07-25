@@ -40,8 +40,8 @@
 
 # 2 Calling convention
 Register usage:
-- Caller-saved: `r0`, `r1`, `r2`, `r3`, processor status (PS)
-- Callee-saved: `r4`, `r5`, `r6`, `r7` (`fp`), stack pointer (SP)
+- Caller-saved: `r0`, `r1`, `r2`, `r3`, processor status (PS);
+- Callee-saved: `r4`, `r5`, `r6`, `r7` (`fp`), stack pointer (SP).
 
 Parameters:
 - The first 4 GPRs (`r0`..`r3`) are used for passing function parameters.
