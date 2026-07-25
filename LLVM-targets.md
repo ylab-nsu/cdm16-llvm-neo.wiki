@@ -19,7 +19,7 @@ Usage:
 clang-cdm --target=cdm # ...
 ```
 
-The `cdm` target is more feature-rich compared to `cdm-cocas`, but is not compatible with existing Cocas code. It is recommended for new projects.
+The `cdm` target (also referred to as "the ELF target") is more feature-rich compared to `cdm-cocas`, but is not compatible with existing Cocas code. It is recommended for new projects.
 
 ## 2.1 Linker output format
 By default, the C compiler produces an ELF object file as its final output. An ELF file needs to be converted to a hex text-based format before it can be used as a RAM/ROM image in Logisim. 
