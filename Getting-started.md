@@ -2,7 +2,7 @@ In this guide you will set up the CDM-16 LLVM toolchain and learn the basic usag
 
 # Installation
 
-If you are using WSL, Linux or macOS (aarch64 a.k.a. Apple silicon), you can use the automatic install script.
+If you are using WSL, Linux (x86_64) or macOS (aarch64), you can use the automatic install script.
 
 ### Dependencies
 The script has some external dependencies that you will need to install manually:
