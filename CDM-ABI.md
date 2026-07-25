@@ -1,5 +1,5 @@
 > [!NOTE]
-> This document describes the ABI currently used by the compiler. It is not stable and may change in the future.
+> This document describes the ABI currently used in the compiler. It is not stable and may change in the future.
 
 # 1 Data types
 
