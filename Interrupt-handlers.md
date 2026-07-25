@@ -4,7 +4,7 @@ In this guide, you will learn how to write interrupt service routines in C and r
 This guide assumes that you have a project set up as described in [[Setting up a project]]. You should have also read [[Using C and assembly together]].
 
 # Introduction
-Interrupts are a common hardware mechanism that allows asynchronous external events to interrupt the processor's normal execution and make it temporarily switch to executing an interrupt service routine (ISR). After completing the routine, the processor goes back to the code it was executing before receiving the interrupt request (IRQ). Basically all modern processors support interrupts, including CDM-16.
+*Interrupts* are a common hardware mechanism that allows asynchronous external events to interrupt the processor's normal execution and make it temporarily switch to executing an interrupt service routine (ISR). After completing the routine, the processor goes back to the code it was executing before receiving the interrupt request (IRQ). Basically all modern processors support interrupts, including CDM-16.
 
 CDM-16, like many other processors, has an interrupt vector table (IVT). It is an array of *interrupt vectors* located at address zero. Each interrupt has an associated number, which is used to differentiate between different events. When a processor receives an IRQ, it uses this number to index into the IVT and fetch the corresponding interrupt vector. On CDM-16, each interrupt vector is a pair of 16-bit integers. The first one is the address of the ISR, and the second one is the value loaded into the status register before the ISR is executed.
 
