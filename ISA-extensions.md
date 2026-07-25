@@ -1,6 +1,6 @@
 The LLVM backend supports some optional extensions to the CDM-16 ISA:
-- `cdm16m` ([documentation](https://raw.githubusercontent.com/CrocoZaka/CdM-16_mul_div_extension/refs/heads/master/docs/CdM-16%20Instruction%20set%20specifications.pdf)) - hardware multiplication and division 
-- `cdm16e` ([documentation](https://github.com/cdm-processors/cdm-devkit/blob/master/docs/cdm16e/cdm16e-overview.md)) - MMU, user/kernel mode, atomic exchange
+- `cdm16m` ([documentation](https://raw.githubusercontent.com/CrocoZaka/CdM-16_mul_div_extension/refs/heads/master/docs/CdM-16%20Instruction%20set%20specifications.pdf)) - hardware multiplication and division;
+- `cdm16e` ([documentation](https://github.com/cdm-processors/cdm-devkit/blob/master/docs/cdm16e/cdm16e-overview.md)) - MMU, user/kernel mode, atomic exchange.
 
 > [!NOTE]
 > Ths `cdm16m` extension is still in development, so it is not currently available in any stable version of Cocas.
