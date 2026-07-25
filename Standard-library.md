@@ -20,11 +20,11 @@ The included implementation of the C standard library is a conforming *freestand
 
 It supports the following headers:
 - All declarations: `<float.h>`, `<iso646.h>`, `<limits.h>`, `<stdalign.h>`, `<stdarg.h>` `<stdbit.h>`, `<stdbool.h>`
-`<stddef.h>`, `<stdint.h>`, `<stdnoreturn.h>`
-- All declarations with exceptions: `<string.h>`
-    - Unsupported functions: `strcoll`, `strdup`, `strerror`, `strndup`, `strtok`, `strxfrm`
-- Select declarations: `<stdlib.h>`
-    - Supported functions: `memalignment`
+`<stddef.h>`, `<stdint.h>`, `<stdnoreturn.h>`;
+- All declarations with exceptions: `<string.h>`;
+    - Unsupported functions: `strcoll`, `strdup`, `strerror`, `strndup`, `strtok`, `strxfrm`;
+- Select declarations: `<stdlib.h>`;
+    - Supported functions: `memalignment`.
 
 > [!NOTE]
 > - Despite `<float.h>` being in this list, floating point arithmetic is **NOT** supported yet.
