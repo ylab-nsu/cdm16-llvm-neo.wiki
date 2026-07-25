@@ -50,7 +50,7 @@ Parameters:
   - The caller always reserves an 8-byte space at the top of the stack. This space if used by the callee for spilling register parameters if the function is variadic.
   - The first word that doesn't fit is placed below the reserved bytes on the stack (`SP+8` from the caller's perspective). The next word is placed below the first one (at a higher address, since the stack grows downwards), etc.
   - If a parameter consists of multiple words, it can be split between registers and stack slots.
-- Scalar types are passed directly:
+- Primitive types are passed directly:
   - 1- and 2-byte  types are passed in one word (register or stack slot).
   - 4-byte types are passed in 2 consecutive words (low to high).
   - 8-byte types are passed in 4 consecutive words (low to high).
@@ -58,5 +58,5 @@ Parameters:
 - Composite types (arrays, structs, unions) are passed indirectly (by reference). The callee must not modify the pointed-to data.
 
 Return values:
-- Scalar types with sizes ≤ 8 bytes are returned in `r0`..`r3` (low to high).
-- Large scalar types and composite types: the caller allocates a 2-byte aligned buffer for the return value and passes a pointer to this buffer in `r0` as an implicit first parameter. All visible parameters are shifted one position right.
+- Primitive types with sizes ≤ 8 bytes are returned in `r0`..`r3` (low to high).
+- Large primitive types and composite types: the caller allocates a 2-byte aligned buffer for the return value and passes a pointer to this buffer in `r0` as an implicit first parameter. All visible parameters are shifted one position right.
