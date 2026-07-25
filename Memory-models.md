@@ -1,25 +1,25 @@
 # 1 Introduction
-The CDM-16 processor supports two memory models: [von Neumann](https://en.wikipedia.org/wiki/Von_Neumann_architecture) and [Harvard](https://en.wikipedia.org/wiki/Harvard_architecture).
+The CDM-16 processor can work with two memory models: [von Neumann](https://en.wikipedia.org/wiki/Von_Neumann_architecture) and [Harvard](https://en.wikipedia.org/wiki/Harvard_architecture).
 
 - In von Neumann mode, program code and data are located in one address space.
-- In Harvard mode, there are separate memory address spaces for program code and data. Program memory is read-only, and is only accessed by the processor during the fetch phase to read the next instruction or with special instructions (`lcw`, `lcb`, `lcsb`) to read constants at arbitrary addresses.
+- In Harvard mode, there are separate memory address spaces for program code and data. Program memory is read-only, and is only accessed by the processor during the fetch phase, to read the next instruction, or with special instructions (`lcw`, `lcb`, `lcsb`), to read constants at arbitrary addresses.
 
-The `cdm` LLVM target has support for both memory models. You can choose the memory model with the `-mmem-model=` option.
-It accepts one of the following values:
+The `cdm` LLVM target supports both memory models. You can choose the model with the `-mmem-model=` option.
+It accepts one of the following arguments:
 
 | Long form    | Short form | Description              |
 | ------------ | ---------- | ------------------------ |
 | `vonNeumann` | `vn`       | von Neumann memory model |
 | `harvard`    | `hv`       | Harvard memory model     |
 
-This option does not affect codegen in any way. It only changes the version of `crt0.o` linked with the final executable and the linker script (see [Standard Library](Standard-library#3-crt0) and [[Default linker scripts]]).
+This option does not affect code generation in any way. It only changes the version of `crt0.o` and the linker script used during the final linking step (see [Standard Library](Standard-library#3-crt0) and [[Default linker scripts]]).
 The default memory model is von Neumann (used when `-mmem-model=` is not specified).
 
-It is possible to detect the memory model being used at compile time by checking the presence of the [`__VON_NEUMANN__`](https://github.com/ylab-nsu/cdm16-llvm-neo/wiki/Common-API-definitions#__von_neumann__-macro)
+It is possible to detect the memory model used at compile time by checking the presence of the [`__VON_NEUMANN__`](https://github.com/ylab-nsu/cdm16-llvm-neo/wiki/Common-API-definitions#__von_neumann__-macro)
 and [`__HARVARD__`](https://github.com/ylab-nsu/cdm16-llvm-neo/wiki/Common-API-definitions#__harvard__-macro) preprocessor definitions.
 
 > [!NOTE]
-> Due to the limitations of Cocas, `-mmem-model=harvard` is not supported with `--target=cdm-cocas` (see [[LLVM targets]]). <br>
+> Due to limitations of Cocas, `-mmem-model=harvard` is not supported with `--target=cdm-cocas` (see [[LLVM targets]]).
 
 # 2 von Neumann memory model
 Usage:
@@ -27,10 +27,10 @@ Usage:
 clang-cdm --target=cdm -mmem-model=vonNeumann # ...
 ```
 
-This memory model allows for self-modifying code and a faster startup sequence, as no data needs to be copied from ROM to RAM.
+This memory model allows the use of self-modifying code and has a faster startup sequence, since there is no data that is copied from ROM to RAM.
 
 > [!WARNING]
-> It is impossible to perform a complete [soft reset](https://github.com/ylab-nsu/cdm16-llvm-neo/wiki/execution.h-header#reset-function) when using this memory model, because there are no backups of the `.data` section in memory. When it is modified, its previous contents are lost forever.
+> It is impossible to perform a complete [soft reset](https://github.com/ylab-nsu/cdm16-llvm-neo/wiki/execution.h-header#reset-function) when using this memory model, because there are no backups of the `.data` section in memory. When it is modified, the previous contents are lost forever.
 
 # 3 Harvard memory model
 Usage:
@@ -38,9 +38,9 @@ Usage:
 clang-cdm --target=cdm -mmem-model=harvard # ...
 ```
 
-This memory model allows for much larger programs that span the entire 64K address space. The program startup sequence involves copying the `.data` section from ROM to RAM and zeroing out the `.bss` section. This can take some time, but it allows for complete and safe [soft resets](https://github.com/ylab-nsu/cdm16-llvm-neo/wiki/execution.h-header#reset-function).
+This memory model allows for much larger programs that use the entire 64K address space for code and constants. The program startup sequence involves copying the `.data` section from ROM to RAM and zeroing out the `.bss` section. This can take some time, but it allows for complete [soft resets](https://github.com/ylab-nsu/cdm16-llvm-neo/wiki/execution.h-header#reset-function).
 
-Constants are NOT placed in program memory by default. They are placed in `.rodata`, which is merged into `.data` when using `-mmem-model=harvard`.
+Constants are NOT placed in program memory by default. They are placed in `.rodata`, which is merged into `.data`.
 For a constant to be placed in program memory, its declaration has to be marked with the `__progmem` macro:
 ```c
 __progmem const long foo = 0xDEADBEEF;
