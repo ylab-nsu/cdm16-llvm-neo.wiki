@@ -1,9 +1,9 @@
-The CDM-16 LLVM backend supports some optional architecture extensions:
+The LLVM backend supports some optional extensions to the CDM-16 ISA:
 - `cdm16m` - hardware multiplication and division ([see docs](https://raw.githubusercontent.com/CrocoZaka/CdM-16_mul_div_extension/refs/heads/master/docs/CdM-16%20Instruction%20set%20specifications.pdf))
 - `cdm16e` - MMU, user/kernel mode, atomic exchange ([see docs](https://github.com/cdm-processors/cdm-devkit/blob/master/docs/cdm16e/cdm16e-overview.md))
 
 > [!NOTE]
-> Ths `cdm16m` extension is still in development, so it is not available in stable versions of Cocas.
+> Ths `cdm16m` extension is still in development, so it is not currently available in any stable version of Cocas.
 > To use this extension with `--target=cdm-cocas`, you will have to set up an [experimental version of Cocas](https://github.com/CrocoZaka/CdM-16_mul_div_extension) and [make Clang use it](https://github.com/ylab-nsu/cdm16-llvm-neo/wiki/LLVM-targets#31-cocas-location).
 
 You can specify the extensions to use with the `-march=` Clang option. The argument to this option must be the string `cdm16` followed by the one or more letters indicating the enabled extensions. The order of the letters does not matter.
