@@ -13,7 +13,7 @@ The very first entry in the IVT is special. It is called *the reset vector*, bec
 The next few entries (4 on base CDM-16) are also special. They are fetched when the processor encounters an exceptional situation and cannot continue normal execution. See the [CDM-16 docs](https://github.com/cdm-processors/cdm-devkit/blob/3e8f705736b2d2ea601a747b60db169908bdaa4a/docs/cdm16/cdm16-overview.md#startup-and-ivt) for more information on hardware exceptions and the IVT.
 
 # Defining an ISR
-Interrupt service routines have a special calling convention. They must save all of the caller's registers and return with a special instruction: `rti`. The C compiler provides a way to automatically apply this calling convention to a function.
+Interrupt service routines have a special calling convention. They must save all of the caller's registers and return with a special instruction: `rti`. The C compiler provides a way to automatically use this calling convention for a function.
 
 Each ISR must be a parameterless function with a `void` return type. Use the `ISR` macro from `<cdm/ivt.h>` to set the correct calling convention:
 ```c
