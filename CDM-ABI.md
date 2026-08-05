@@ -55,8 +55,8 @@ Parameters:
   - 4-byte types are passed in 2 consecutive words (low to high).
   - 8-byte types are passed in 4 consecutive words (low to high).
   - 16-byte types are passed in 8 consecutive words (low to high).
-- Aggregate types and unions are passed indirectly (by reference). The callee must not modify the pointed-to data.
+- Aggregate types and unions are passed indirectly (by reference). The pointer must be aligned. The callee must not modify the pointed-to data.
 
 Return values:
 - Scalar types with sizes ≤ 8 bytes and pointers are returned in `r0`..`r3` (low to high).
-- Large scalar types, aggregate types and unions: the caller allocates a 2-byte aligned buffer for the return value and passes a pointer to this buffer in `r0` as an implicit (hidden) first parameter. The callee writes the result to this buffer.
+- Large scalar types, aggregate types and unions: the caller allocates an aligned buffer for the return value and passes a pointer to this buffer in `r0` as an implicit (hidden) first parameter. The callee writes the result to this buffer.
