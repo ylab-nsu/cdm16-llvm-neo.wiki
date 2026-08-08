@@ -54,7 +54,9 @@ main: ext
 _start>
     ldi fp, 0
     stsp fp
+    addsp -8
     jsr main
+    addsp 8
     halt
 ```
 
