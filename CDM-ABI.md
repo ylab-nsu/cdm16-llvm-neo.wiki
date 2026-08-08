@@ -47,7 +47,7 @@ Parameters:
 - The first 4 GPRs (`r0`..`r3`) are used for passing function parameters.
   - Parameter order matches the numeric order of the registers.
 - If there are not enough registers, the words that don't fit are placed on the stack.
-  - The caller always reserves an 8-byte space at the top of the stack. This space if used by the callee for spilling register parameters if the function is variadic.
+  - The caller always reserves an 8-byte space at the top of the stack (`addsp -8`). This space if used by the callee for spilling register parameters if the function is variadic.
   - The first word that doesn't fit is placed below the reserved bytes on the stack (`SP+8` from the caller's perspective). The next word is placed below the first one (at a higher address, since the stack grows downwards), etc.
   - If a parameter consists of multiple words, it can be split between registers and stack slots.
 - Scalar types are passed directly:
