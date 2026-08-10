@@ -13,13 +13,12 @@ The `cdm` target provides two default linker scripts. When the user does not pas
 The von Neumann script uses matching VMA and LMA values for all sections. The Harvard script sets the VMA of `.data`, `.rodata` and `.bss` starting at address 0 and places them physically after `.text` and `.progmem`.
 
 # 2 Sections
-Both scripts verify and place the interrupt vector table automatically. The IVT consists of three sections with known names. These sections must have specific sizes.
+Both scripts verify and place the interrupt vector table automatically. The IVT consists of two sections with known names. These sections must have specific sizes.
 
 | Section             | Size         | Required | Description                                                      |
 | ------------------- | ------------ | -------- | ---------------------------------------------------------------- |
-| `.ivt.reset_vector` | 4 bytes      | Yes      | Reset vector, placed at address `0x0`                            |
-| `.ivt.exceptions`   | 16 bytes     | Yes      | 4 exception vectors, placed at address `0x4`                     |
-| `.ivt.interrupts`   | <= 236 bytes | No       | Application-specific interrupt vectors, placed at address `0x14` |
+| `.ivt.exceptions`   | 64 bytes     | Yes      | 16 exception vectors, placed at address `0x0`                    |
+| `.ivt.interrupts`   | <= 192 bytes | No       | Application-specific interrupt vectors, placed at address `0x40` |
 
 The required sections are normally provided by `crt0.o` (see [[Standard library]]).
 If you disable `crt0.o` with `-nostartfiles`, you'll have to define these sections yourself or use a custom linker script with `-T`.
