@@ -19,14 +19,14 @@ Defined automatically when compiling for the `cdm-cocas` target.
 #define __VON_NEUMANN__
 ```
 
-Defined automatically when compiling for the [von Neumann memory architecture](Memory-models) (with `-mmem-model=vonNeumann`).
+Defined automatically when compiling for the [von Neumann memory architecture](Memory-models#2-von-neumann-memory-model) (with `-mmem-model=vonNeumann`).
 
 ## `__HARVARD__` macro
 ```c
 #define __HARVARD__
 ```
 
-Defined automatically when compiling for the [Harvard memory architecture](Memory-models) (with `-mmem-model=harvard`).
+Defined automatically when compiling for the [Harvard memory architecture](Memory-models#2-harvard-memory-model) (with `-mmem-model=harvard`).
 
 ## `__progmem` macro
 ```c
