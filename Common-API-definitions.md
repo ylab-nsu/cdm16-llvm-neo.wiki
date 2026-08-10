@@ -47,11 +47,24 @@ Sets the address space of a global variable or a pointer to 1 (program memory).
 
 ## Exception handler functions
 ```c
-__attribute__((noreturn)) void _exception_handler(void);
-__attribute__((noreturn)) void _unaligned_sp(void);        // 0xDED1
-__attribute__((noreturn)) void _unaligned_pc(void);        // 0xDED2
-__attribute__((noreturn)) void _invalid_inst(void);        // 0xDED3
-__attribute__((noreturn)) void _double_fault(void);        // 0xDED4
+#include <ivt.h>
+
+ISR void _exception_handler(void);
+ISR void _ex_unaligned_sp(void);        // 0xDED1
+ISR void _ex_unaligned_pc(void);        // 0xDED2
+ISR void _ex_invalid_inst(void);        // 0xDED3
+ISR void _ex_double_fault(void);        // 0xDED4
+ISR void _ex_priv_violation(void);      // 0xDED5
+ISR void _ex_reserved_6(void);          // 0xDED6
+ISR void _ex_syscall(void);             // 0xDED7
+ISR void _ex_reserved_8(void);          // 0xDED8
+ISR void _ex_reserved_9(void);          // 0xDED9
+ISR void _ex_reserved_a(void);          // 0xDEDA
+ISR void _ex_reserved_b(void);          // 0xDEDB
+ISR void _ex_reserved_c(void);          // 0xDEDC
+ISR void _ex_reserved_d(void);          // 0xDEDD
+ISR void _ex_reserved_e(void);          // 0xDEDE
+ISR void _ex_reserved_f(void);          // 0xDEDF
 ```
 
 > [!NOTE] 
@@ -62,11 +75,18 @@ These functions are called when a hardware exception is triggered.
 Default behavior: `0xDEDY` is loaded into `r0` (where Y is the exception number) and the processor is halted.
 
 The functions can be re-defined to override this behavior:
-- `_exception_handler` - exception handler used in absence of a specific exception handler (any of the below)
-- `_unaligned_sp` - unaligned stack pointer register (SP)
-- `_unaligned_pc` - unaligned program counter register (PC)
-- `_invalid_inst` - invalid instruction
-- `_double_fault` - double fault
+- `_ex_exception_handler` - exception handler used in absence of a specific exception handler (any of the below)
+- `_ex_unaligned_sp` - unaligned stack pointer register (SP)
+- `_ex_unaligned_pc` - unaligned program counter register (PC)
+- `_ex_invalid_inst` - invalid instruction
+- `_ex_double_fault` - double fault
+- `_ex_priv_violation` - privilege violation ([`-march=cdm16e`](ISA-extensions.md) only)
+- `_ex_syscall` - system call ([`-march=cdm16e`](ISA-extensions.md) only)
+
+> [!NOTE]
+> You should not return from these functions, because the processor will try to re-execute the instruction that
+> triggered the exception. If you want to do something like software instruction emulation, where you return from an exception handler,
+> you should make the handler a [naked function](https://clang.llvm.org/docs/AttributeReference.html#naked) and write it completely in assembly.
 
 ## `_interrupt_handler()` function
 ```c
