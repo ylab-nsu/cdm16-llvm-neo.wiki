@@ -43,7 +43,7 @@ Sets the address space of a global variable or a pointer to 1 (program memory).
 - pointers marked with `__progmem` will use `lcw`/`lcb`/`lcsb` commands when dereferenced
 
 > [!IMPORTANT]
-> Must be used with `const` because program memory is read-only.
+> Must be used with `const`, because program memory is read-only.
 
 ## Exception handler functions
 ```c
