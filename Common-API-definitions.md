@@ -19,14 +19,14 @@ Defined automatically when compiling for the `cdm-cocas` target.
 #define __VON_NEUMANN__
 ```
 
-Defined automatically when compiling for the [von Neumann memory architecture](https://en.wikipedia.org/wiki/Von_Neumann_architecture) (using `-mmem-model=vonNeumann`).
+Defined automatically when compiling for the [von Neumann memory architecture](Memory-models) (with `-mmem-model=vonNeumann`).
 
 ## `__HARVARD__` macro
 ```c
 #define __HARVARD__
 ```
 
-Defined automatically when compiling for the [Harvard memory architecture](https://en.wikipedia.org/wiki/Harvard_architecture) (using `-mmem-model=harvard`).
+Defined automatically when compiling for the [Harvard memory architecture](Memory-models) (with `-mmem-model=harvard`).
 
 ## `__progmem` macro
 ```c
@@ -80,8 +80,8 @@ The functions can be re-defined to override this behavior:
 - `_ex_unaligned_pc` - unaligned program counter register (PC)
 - `_ex_invalid_inst` - invalid instruction
 - `_ex_double_fault` - double fault
-- `_ex_priv_violation` - privilege violation ([`-march=cdm16e`](ISA-extensions.md) only)
-- `_ex_syscall` - system call ([`-march=cdm16e`](ISA-extensions.md) only)
+- `_ex_priv_violation` - privilege violation ([`-march=cdm16e`](ISA-extensions) only)
+- `_ex_syscall` - system call ([`-march=cdm16e`](ISA-extensions) only)
 
 > [!NOTE]
 > You should not return from these functions, because the processor will try to re-execute the instruction that
