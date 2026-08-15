@@ -27,9 +27,6 @@ typedef enum : reg_t {
 ```
 Processor status register bit field.
 
-> [!NOTE]
-> Also declared in `<cdm/ivt.h>`.
-
 Variants:
 - `PS_NONE` - no flags
 - `PS_NEGATIVE` - arithmetic negative flag (`N`) 
@@ -37,6 +34,9 @@ Variants:
 - `PS_OVERFLOW` - arithmetic overflow flag (`V`)
 - `PS_CARRY` - arithmetic carry flag (`C`)
 - `PS_INTERRUPT` - interrupt enable flag (`I`)
+
+> [!NOTE]
+> Also declared in `<cdm/ivt.h>`.
 
 ## `context_t` struct
 ```c
