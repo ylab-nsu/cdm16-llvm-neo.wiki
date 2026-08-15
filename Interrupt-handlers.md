@@ -115,7 +115,7 @@ Inside your `main.c` file (or any other C file), use the `INTERRUPT_VECTORS` mac
 ```c
 #include <cdm/ivt.h>
 
-ISR void interrupt_service_routine(void);
+ISR void interrupt_service_routine(context_t *ctx);
 
 INTERRUPT_VECTORS(
     VECTOR(interrupt_service_routine, 0)
