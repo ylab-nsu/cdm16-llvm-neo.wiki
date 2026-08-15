@@ -98,7 +98,7 @@ ISR void _interrupt_handler(context_t *ctx);
 
 This function is called when handling an interrupt without a specific handler attached to it.
 
-Default behavior: `0xDED0` is loaded into `r0`, and the processor halts. The function can be re-defined to override this behavior.
+Default behavior: `0xDED0` is loaded into `r0`, then the processor halts. The function can be re-defined to override this behavior.
 
 ## `main()` function
 ```c
