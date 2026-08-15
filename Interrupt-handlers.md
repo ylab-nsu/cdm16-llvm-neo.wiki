@@ -69,7 +69,7 @@ _exception_handler>
     halt
 ```
 
-Define the IVT. Create an absolute section starting at address 0. Define the reset vector and the remaining exception vectors (there are 15 of them), followed by your custom interrupt vector. Finally, zero-fill the rest of the IVT using `align 0x100`.
+Define the IVT. Create an absolute section starting at address 0. Define the reset vector and the remaining exception vectors (there are 16 exception vectors, including the reset vector), followed by your custom interrupt vector. Finally, zero-fill the rest of the IVT using `align 0x100`.
 ```asm
 asect 0
 _start: ext
