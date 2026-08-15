@@ -11,6 +11,9 @@ typedef unsigned int reg_t;
 
 Integer type that represents a value stored in a register.
 
+> [!NOTE]
+> Also declared in `<cdm/ivt.h>`.
+
 ## `psr_t` enum
 ```c
 typedef enum : reg_t {
@@ -23,6 +26,9 @@ typedef enum : reg_t {
 } psr_t;
 ```
 Processor status register bit field.
+
+> [!NOTE]
+> Also declared in `<cdm/ivt.h>`.
 
 Variants:
 - `PS_NONE` - no flags
@@ -49,6 +55,9 @@ typedef struct {
 ```
 
 Processor context, excluding the stack pointer. A pointer to `context_t` is passed to ISRs as the only parameter. See [`isr_t`](ivt.h-header#isr_t-type).
+
+> [!NOTE]
+> Also declared in `<cdm/ivt.h>`.
 
 ## `ldps()` function
 ```c
