@@ -4,9 +4,16 @@
 
 Functions for accessing the special registers of the processor.
 
+## `reg_t` type
+```c
+typedef unsigned int reg_t;
+```
+
+Integer type that represents a value stored in a register.
+
 ## `psr_t` enum
 ```c
-typedef enum : unsigned int {
+typedef enum : reg_t {
   PS_NONE = 0x0,
   PS_NEGATIVE = 0x1,
   PS_ZERO = 0x2,
@@ -25,37 +32,55 @@ Variants:
 - `PS_CARRY` - arithmetic carry flag (`C`)
 - `PS_INTERRUPT` - interrupt enable flag (`I`)
 
+## `context_t` struct
+```c
+typedef struct {
+    reg_t r0;
+    reg_t r1;
+    reg_t r2;
+    reg_t r3;
+    reg_t r4;
+    reg_t r5;
+    reg_t r6;
+    reg_t fp;
+    reg_t pc;
+    psr_t ps;
+} context_t;
+```
+
+Processor context, excluding the stack pointer. A pointer to `context_t` is passed to ISRs as the only parameter. See [[ivt.h|ivt.h-header]]
+
 ## `ldps()` function
 ```c
 psr_t ldps(void);
 ```
 Gets the current value of the status register (`PSR`). \
-Lowered into `ldps $rd` processor instruction.
+Lowered into the `ldps $rd` instruction.
 
 ## `stps()` function
 ```c
 void stps(psr_t value);
 ```
 Sets the value of the status register (`PSR`). \
-Lowered into `stps $rd` processor instruction.
+Lowered into the `stps $rd` instruction.
 
 ## `ldpc()` function
 ```c
-void *ldpc(void);
+reg_t ldpc(void);
 ```
 Gets the value of the program counter register (`PC`). \
-Lowered into `ldpc $rd` processor instruction.
+Lowered into the `ldpc $rd` instruction.
 
 ## `ldsp()` function
 ```c
-void *ldsp(void);
+reg_t ldsp(void);
 ```
 Gets the value of the stack pointer register (`SP`). \
-Lowered into `ldsp $rd` processor instruction.
+Lowered into the `ldsp $rd` instruction.
 
 ## `ldfp()` function
 ```c
-void *ldfp(void);
+reg_t ldfp(void);
 ```
 Gets the value of the frame pointer register (`FP`). \
-Lowered into `move fp, $rd` processor instruction.
+Lowered into the `move fp, $rd` instruction.
