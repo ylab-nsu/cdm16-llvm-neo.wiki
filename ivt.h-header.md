@@ -8,7 +8,7 @@ Macros for defining interrupt service routines and the interrupt vector table.
 ```c
 #define ISR
 ```
-Declares an interrupt service routine. The function must have a single pointer parameter and `void` as the return type.
+Declares an interrupt service routine. The function must have the same signature as [`isr_t`](#isr_t-type).
 
 > [!IMPORTANT] 
 > Each C function referenced in the interrupt vector table must be marked with `ISR`.
