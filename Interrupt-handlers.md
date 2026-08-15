@@ -15,22 +15,23 @@ The next few entries (4 on base CDM-16) are also special. They are fetched when 
 # Defining an ISR
 Interrupt service routines have a special calling convention. They must save all of the caller's registers and return with a special instruction: `rti`. The C compiler provides a way to automatically use this calling convention for a function.
 
-Each ISR must be a parameterless function with a `void` return type. Use the `ISR` macro from `<cdm/ivt.h>` to set the correct calling convention:
+Each ISR must be a function with a `void` return type with a single pointer parameter. Use the `ISR` macro from `<cdm/ivt.h>` to set the correct calling convention:
 ```c
 #include <cdm/ivt.h>
 
-ISR void interrupt_service_routine(void) {
+ISR void interrupt_service_routine(context_t *ctx) {
     // handler code
 }
 ```
 
 Alternatively, use the built-in `interrupt` attribute:
 ```c
-__attribute__((interrupt)) void interrupt_service_routine(void) {
+__attribute__((interrupt)) void interrupt_service_routine(void *ctx) {
     // handler code
 }
 ```
 
+The parameter is a pointer to the processor context saved on the stack. You can modify it to implement things like system calls, preemptive multitasking, software instruction emulation, etc. Use the default `context_t` type defined in `<cdm/ivt.h>` and `<cdm/register.h>`, which matches the layout of the compiler-generated context on the stack.
 
 # Adding entries to the IVT
 The steps to add the ISR to the IVT vary depending on the target. See [[LLVM targets]].
