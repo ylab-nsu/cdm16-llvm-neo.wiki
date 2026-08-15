@@ -49,22 +49,22 @@ Sets the address space of a global variable or a pointer to 1 (program memory).
 ```c
 #include <cdm/ivt.h>
 
-ISR void _exception_handler(void);
-ISR void _ex_unaligned_sp(void);        // 0xDED1
-ISR void _ex_unaligned_pc(void);        // 0xDED2
-ISR void _ex_invalid_inst(void);        // 0xDED3
-ISR void _ex_double_fault(void);        // 0xDED4
-ISR void _ex_priv_violation(void);      // 0xDED5
-ISR void _ex_reserved_6(void);          // 0xDED6
-ISR void _ex_syscall(void);             // 0xDED7
-ISR void _ex_reserved_8(void);          // 0xDED8
-ISR void _ex_reserved_9(void);          // 0xDED9
-ISR void _ex_reserved_a(void);          // 0xDEDA
-ISR void _ex_reserved_b(void);          // 0xDEDB
-ISR void _ex_reserved_c(void);          // 0xDEDC
-ISR void _ex_reserved_d(void);          // 0xDEDD
-ISR void _ex_reserved_e(void);          // 0xDEDE
-ISR void _ex_reserved_f(void);          // 0xDEDF
+ISR void _exception_handler(context_t *ctx);
+ISR void _ex_unaligned_sp(context_t *ctx);        // 0xDED1
+ISR void _ex_unaligned_pc(context_t *ctx);        // 0xDED2
+ISR void _ex_invalid_inst(context_t *ctx);        // 0xDED3
+ISR void _ex_double_fault(context_t *ctx);        // 0xDED4
+ISR void _ex_priv_violation(context_t *ctx);      // 0xDED5
+ISR void _ex_reserved_6(context_t *ctx);          // 0xDED6
+ISR void _ex_syscall(context_t *ctx);             // 0xDED7
+ISR void _ex_reserved_8(context_t *ctx);          // 0xDED8
+ISR void _ex_reserved_9(context_t *ctx);          // 0xDED9
+ISR void _ex_reserved_a(context_t *ctx);          // 0xDEDA
+ISR void _ex_reserved_b(context_t *ctx);          // 0xDEDB
+ISR void _ex_reserved_c(context_t *ctx);          // 0xDEDC
+ISR void _ex_reserved_d(context_t *ctx);          // 0xDEDD
+ISR void _ex_reserved_e(context_t *ctx);          // 0xDEDE
+ISR void _ex_reserved_f(context_t *ctx);          // 0xDEDF
 ```
 
 > [!NOTE] 
@@ -92,13 +92,13 @@ The functions can be re-defined to override this behavior:
 ```c
 #include <cdm/ivt.h>
 
-ISR void _interrupt_handler(void);
+ISR void _interrupt_handler(context_t *ctx);
 ```
 
 > [!NOTE] 
 > Only supported on the `cdm` target.
 
-This functon is called when handling an interrupt without a specific handler attached to it.
+This function is called when handling an interrupt without a specific handler attached to it.
 
 Default behavior: `0xDED0` is loaded into `r0`, and the processor halts. The function can be re-defined to override this behavior.
 
