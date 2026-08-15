@@ -7,11 +7,8 @@ Macros for defining interrupt service routines and the interrupt vector table.
 ## `ISR` macro
 ```c
 #define ISR
-
-ISR void example_handler(context_t *ctx);
 ```
 Declares an interrupt service routine. The function must have a single pointer parameter and `void` as the return type.
-The parameter is a pointer to the saved processor context. See [`context_t`](register.h-header#context_t-struct).
 
 > [!IMPORTANT] 
 > Each C function referenced in the interrupt vector table must be marked with `ISR`.
@@ -21,7 +18,7 @@ The parameter is a pointer to the saved processor context. See [`context_t`](reg
 typedef ISR void isr_t(context_t *context);
 ```
 
-The type of interrupt service routines.
+The type of interrupt service routines. The parameter is a pointer to the saved processor context. See [`context_t`](register.h-header#context_t-struct).
 
 ## `ivt_vector_t` struct
 ```c
