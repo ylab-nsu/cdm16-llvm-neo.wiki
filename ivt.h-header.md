@@ -20,6 +20,9 @@ typedef ISR void isr_t(context_t *context);
 
 The type of interrupt service routines. The parameter is a pointer to the saved processor context. See [`context_t`](register.h-header#context_t-struct).
 
+> [!NOTE]
+> You don't need to explicitly include `<cdm/register.h>` to use `context_t`. It is re-declared in `<cdm/ivt.h>`.
+
 ## `ivt_vector_t` struct
 ```c
 typedef struct {
