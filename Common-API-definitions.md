@@ -84,9 +84,7 @@ The functions can be re-defined to override this behavior:
 - `_ex_syscall` - system call ([`-march=cdm16e`](ISA-extensions) only)
 
 > [!NOTE]
-> You should not return from these functions, because the processor will try to re-execute the instruction that
-> triggered the exception. If you want to do something like software instruction emulation, where you return from an exception handler,
-> you should make the handler a [naked function](https://clang.llvm.org/docs/AttributeReference.html#naked) and write it completely in assembly.
+> If you return from these functions, you should modify the saved program counter. If you don't do this, the processor will try to re-execute the instruction that triggered the exception, re-entering the exception handler.
 
 ## `_interrupt_handler()` function
 ```c
