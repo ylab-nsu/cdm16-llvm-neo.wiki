@@ -31,7 +31,7 @@ __attribute__((interrupt)) void interrupt_service_routine(void *ctx) {
 }
 ```
 
-The parameter is a pointer to the processor context saved on the stack. You can modify it to implement things like system calls, preemptive multitasking, software instruction emulation, etc. Use the default `context_t` type defined in `<cdm/ivt.h>` and `<cdm/register.h>`, which matches the layout of the compiler-generated context on the stack.
+The parameter is a pointer to the processor context saved on the stack. You can modify it to implement things like system calls, preemptive multitasking, software instruction emulation, etc. Use the default [`context_t`](register.h-header#context_t-struct) type defined in [`<cdm/ivt.h>`](ivt.h-header) and [`<cdm/register.h>`](register.h-header), which matches the layout of the compiler-generated context on the stack.
 
 # Adding entries to the IVT
 The steps to add the ISR to the IVT vary depending on the target. See [[LLVM targets]].
