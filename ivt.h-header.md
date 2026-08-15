@@ -8,18 +8,26 @@ Macros for defining interrupt service routines and the interrupt vector table.
 ```c
 #define ISR
 
-ISR void example_handler(void);
+ISR void example_handler(context_t *ctx);
 ```
-Declares an interrupt service routine. The function must not have no parameters and `void` return type.
+Declares an interrupt service routine. The function must have a single pointer parameter and `void` as the return type.
+The parameter is a pointer to the saved processor context. See [`context_t`](register.h-header#context_t-struct).
 
 > [!IMPORTANT] 
 > Each C function referenced in the interrupt vector table must be marked with `ISR`.
 
+## `isr_t` type
+```c
+typedef ISR void isr_t(context_t *context);
+```
+
+The type of interrupt service routines.
+
 ## `ivt_vector_t` struct
 ```c
 typedef struct {
-    ISR void (*handler)(void);
-    unsigned int psr;
+    isr_t *handler;
+    psr_t psr;
 } ivt_vector_t;
 ```
 
@@ -51,7 +59,7 @@ INTERRUPT_VECTORS(
 
 Defines one or more application specific interrupts in the IVT. 
 
-Each argument of type `ivt_vector_t` (up to `INTERRUPT_COUNT` vectors) is placed in the IVT sequentially starting from index `INTERRUPT_START`.
+Each argument of type `ivt_vector_t` (up to `INTERRUPT_COUNT` vectors) is placed in the IVT sequentially starting from index `EXCEPTION_COUNT`.
 The rest of the IVT is filled with `DEFAULT_VECTOR`.
 
 > [!IMPORTANT] 
@@ -59,7 +67,7 @@ The rest of the IVT is filled with `DEFAULT_VECTOR`.
 
 ## `_interrupt_handler()` function
 ```c
-ISR void _interrupt_handler(void);
+isr_t _interrupt_handler;
 ```
 
 The default interrupt service routine. Puts the value `0xDED0` into `r0` and halts the processor by default. 
@@ -75,21 +83,14 @@ The default interrupt vector used for interrupts in absence of a specific handle
 
 ## `EXCEPTION_COUNT` macro
 ```c
-#define EXCEPTION_COUNT 4
+#define EXCEPTION_COUNT 16
 ```
 
-The number of exception vectors in the IVT.
-
-## `INTERRUPT_START` macro
-```c
-#define INTERRUPT_START 5
-```
-
-The starting index of application-specific interrupts in the IVT.
+The number of exception vectors in the IVT, including the reset vector.
 
 ## `INTERRUPT_COUNT` macro
 ```c
-#define INTERRUPT_COUNT 59
+#define INTERRUPT_COUNT 48
 ```
 
 The number of application-specific interrupt vectors in the IVT.
