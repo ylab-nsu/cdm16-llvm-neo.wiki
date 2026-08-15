@@ -54,7 +54,7 @@ typedef struct {
 } context_t;
 ```
 
-Processor context, excluding the stack pointer. A pointer to `context_t` is passed to ISRs as the only parameter. See [`isr_t`](ivt.h-header#isr_t-type).
+Processor context, excluding the stack pointer. Matches the layout of the context pushed onto the stack when an ISR is entered. A pointer to `context_t` is passed as a parameter to ISRs. See [`isr_t`](ivt.h-header#isr_t-type).
 
 Fields:
 - `r0`-`r6` - general purpose registers
