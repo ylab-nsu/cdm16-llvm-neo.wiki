@@ -48,7 +48,7 @@ typedef struct {
 } context_t;
 ```
 
-Processor context, excluding the stack pointer. A pointer to `context_t` is passed to ISRs as the only parameter. See [`isr_t`](ivt.h-header#isr_t-type)
+Processor context, excluding the stack pointer. A pointer to `context_t` is passed to ISRs as the only parameter. See [`isr_t`](ivt.h-header#isr_t-type).
 
 ## `ldps()` function
 ```c
