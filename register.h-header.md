@@ -56,6 +56,12 @@ typedef struct {
 
 Processor context, excluding the stack pointer. A pointer to `context_t` is passed to ISRs as the only parameter. See [`isr_t`](ivt.h-header#isr_t-type).
 
+Fields:
+- `r0`-`r6` - general purpose registers
+- `fp` - frame pointer register (FP)
+- `pc` - program counter register (PC)
+- `ps` - processor status register (PSR)
+
 > [!NOTE]
 > Also declared in `<cdm/ivt.h>`.
 
