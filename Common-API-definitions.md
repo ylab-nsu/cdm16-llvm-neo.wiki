@@ -75,7 +75,7 @@ These functions are called when a hardware exception is triggered.
 Default behavior: `0xDEDY` is loaded into `r0` (where Y is the exception number) and the processor is halted.
 
 The functions can be re-defined to override this behavior:
-- `_ex_exception_handler` - exception handler used in absence of a specific exception handler (any of the below)
+- `_exception_handler` - exception handler used in absence of a specific exception handler (any of the below)
 - `_ex_unaligned_sp` - unaligned stack pointer register (SP)
 - `_ex_unaligned_pc` - unaligned program counter register (PC)
 - `_ex_invalid_inst` - invalid instruction
