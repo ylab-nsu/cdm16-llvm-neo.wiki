@@ -14,6 +14,20 @@ Defined automatically when compiling for the  `cdm-cocas` or the `cdm` target.
 
 Defined automatically when compiling for the `cdm-cocas` target.
 
+## `__CDM_EXT_E__` macro
+```c
+#define __CDM_EXT_E__
+```
+
+Defined automatically when the "E" (operating system) extension is enabled.
+
+## `__CDM_EXT_M__` macro
+```c
+#define __CDM_EXT_M__
+```
+
+Defined automatically when the "M" (integer multiplication and division) extension is enabled.
+
 ## `__VON_NEUMANN__` macro
 ```c
 #define __VON_NEUMANN__
