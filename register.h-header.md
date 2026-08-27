@@ -12,7 +12,7 @@ typedef unsigned int reg_t;
 Integer type that represents a value stored in a register.
 
 > [!NOTE]
-> Also declared in `<cdm/ivt.h>`.
+> Also defined in `<cdm/ivt.h>`.
 
 ## `psr_t` enum
 ```c
