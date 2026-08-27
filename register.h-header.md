@@ -63,7 +63,7 @@ Fields:
 - `ps` - processor status register (PSR)
 
 > [!NOTE]
-> Also declared in `<cdm/ivt.h>`.
+> Also defined in `<cdm/ivt.h>`.
 
 ## `ldps()` function
 ```c
