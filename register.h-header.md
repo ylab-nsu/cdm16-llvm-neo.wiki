@@ -36,7 +36,7 @@ Variants:
 - `PS_INTERRUPT` - interrupt enable flag (`I`)
 
 > [!NOTE]
-> Also declared in `<cdm/ivt.h>`.
+> Also defined in `<cdm/ivt.h>`.
 
 ## `context_t` struct
 ```c
