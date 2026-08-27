@@ -72,7 +72,7 @@ isr_t _interrupt_handler;
 
 The default interrupt service routine. Puts the value `0xDED0` into `r0` and halts the processor by default. 
 
-This behavior can be overridden. See [[common definitions|Common-API-definitions]].
+This behavior can be overridden. See [[common definitions|Common-API-definitions#_interrupt_handler-function]].
 
 ## `DEFAULT_VECTOR` macro
 ```c
