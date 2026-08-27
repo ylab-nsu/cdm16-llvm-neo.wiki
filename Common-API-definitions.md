@@ -98,7 +98,7 @@ The functions can be re-defined to override this behavior:
 - `_ex_syscall` - system call ([`-march=cdm16e`](ISA-extensions) only)
 
 > [!NOTE]
-> If you return from these functions, you should modify the saved program counter. If you don't do this, the processor will try to re-execute the instruction that triggered the exception, re-entering the exception handler.
+> Before returning from these functions, you should modify the saved program counter. If it is left unchanged, the processor will try to re-execute the instruction that triggered the exception, re-entering the exception handler.
 
 ## `_interrupt_handler()` function
 ```c
