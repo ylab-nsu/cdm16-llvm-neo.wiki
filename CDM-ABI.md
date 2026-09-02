@@ -59,4 +59,4 @@ Parameters:
 
 Return values:
 - Scalar types with sizes ≤ 8 bytes and pointers are returned in `r0`..`r3` (low to high).
-- Large scalar types, aggregate types and unions: the caller allocates a buffer aligned to the type's alignment for the return value and passes a pointer to this buffer in `r0` as an implicit (hidden) first parameter. The callee writes the result to this buffer.
+- Large scalar types, aggregate types and unions: the caller allocates a buffer aligned to the type's alignment for the return value and passes a pointer to this buffer in `r0` as an implicit (hidden) first parameter. The callee writes the result to this buffer and leaves the address of the buffer in `r0` before returning, effectively preserving it.
