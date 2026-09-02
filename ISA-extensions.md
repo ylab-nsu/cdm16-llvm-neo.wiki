@@ -6,7 +6,7 @@ The LLVM backend supports some optional extensions to the CDM-16 ISA:
 > Ths `cdm16m` extension is still in development, so it is not currently available in any stable version of Cocas.
 > To use this extension with `--target=cdm-cocas`, you will have to set up an [experimental version of Cocas](https://github.com/CrocoZaka/CdM-16_mul_div_extension) and [make Clang use it](https://github.com/ylab-nsu/cdm16-llvm-neo/wiki/LLVM-targets#31-cocas-location).
 
-You can specify the extensions to use with the `-march=` Clang option. The argument to this option must be the string `cdm16` followed by the one or more letters indicating the enabled extensions. The order of the letters does not matter.
+You can specify the extensions to use with the `-march=` Clang option. The argument to this option must be the string `cdm16` followed by the zero or more letters indicating the enabled extensions. The order of the letters does not matter.
 
 Usage:
 ```sh
