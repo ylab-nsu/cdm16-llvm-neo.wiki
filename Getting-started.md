@@ -125,7 +125,7 @@ Build config: +assertions
 After completing the installation, you will have a subset of LLVM tools with support for targeting the CDM-16 processor. The names of these tools are suffixed with `-cdm` to differentiate them from the system LLVM toolchain. You will likely only need `clang-cdm` and `llvm-objcopy-cdm`.
 
 ### `clang-cdm`
-This is the usual GCC-like compilation driver for the C programming language and assembly.
+This is a GCC-like compilation driver for the C programming language and assembly.
 
 Compile C and assembly code into object files with `-c`:
 ```sh
@@ -141,7 +141,7 @@ clang-cdm -o program.img io.obj main.obj
 The compilation driver will call Cocas under the hood and use its proprietary assembly syntax and object file format. Linking will produce a Logisim-compatible hex image.
 
 ### ELF target
-There is an alternative LLVM target that does not depend on Cocas. To use it, pass `--target=cdm` to Clang both at compile time and link time:
+There is an alternative LLVM target that does not depend on Cocas. To use it, pass `--target=cdm` to Clang both at compile and link time:
 ```sh
 clang-cdm --target=cdm -O2 -c -o main.o main.c
 clang-cdm --target=cdm -c -o io.o io.s
