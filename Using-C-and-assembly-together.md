@@ -107,4 +107,4 @@ All labels are suffixed with `%=`. This pattern expands to a unique identifier f
 For more information on inline assembly blocks, see [Extended Asm](https://gcc.gnu.org/onlinedocs/gcc/Extended-Asm.html) in GCC docs.
 
 > [!NOTE]
-> When a function body consists of a single inline assembly block (like in this example), it makes sense to make it a naked function by applying `__attribute__((naked))`. You will have to write your own prologue/epilogue sequences in assembly. See [Common Attributes](https://gcc.gnu.org/onlinedocs/gcc/Common-Attributes.html) in GCC docs.
+> When a function body consists of a single inline assembly block (like in this example), it makes sense to make it a naked function by applying `__attribute__((naked))`. You will have to write your own prologue/epilogue sequences in assembly, according to [[the ABI|CDM ABI]]. See [Common Attributes](https://gcc.gnu.org/onlinedocs/gcc/Common-Attributes.html) in GCC docs.
