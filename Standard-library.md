@@ -27,8 +27,8 @@ It supports the following headers:
     - Supported functions: `memalignment`.
 
 > [!NOTE]
-> - Despite `<float.h>` being in this list, floating point arithmetic is **NOT** supported yet.
-> - Heap allocation (`malloc` from `<stdlib.h>`) is **NOT** supported.
+> - Despite `<float.h>` being in this list, floating point arithmetic is not supported yet.
+> - Heap allocation (`malloc` from `<stdlib.h>`) is not supported.
 
 > [!WARNING]
 > By default, the compiler generates calls to `memcpy`, `memmove` and `memset`. If you disable `libc`, you will have to implement these functions yourself. Similarly, if you disable `cdm-builtins`, you will have to provide your own implementations of the software arithmetic functions, e.g. `__mulhi3`, `__modhi3`, `__divhi3`.
