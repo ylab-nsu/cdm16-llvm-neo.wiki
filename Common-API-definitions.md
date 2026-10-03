@@ -94,8 +94,8 @@ The functions can be re-defined to override this behavior:
 - `_ex_unaligned_pc` - unaligned program counter register (PC)
 - `_ex_invalid_inst` - invalid instruction
 - `_ex_double_fault` - double fault
-- `_ex_priv_violation` - privilege violation ([`-march=cdm16e`](ISA-extensions) only)
-- `_ex_syscall` - system call ([`-march=cdm16e`](ISA-extensions) only)
+- `_ex_priv_violation` - privilege violation ([`cdm16e`](ISA-extensions) only)
+- `_ex_syscall` - system call ([`cdm16e`](ISA-extensions) only)
 
 > [!NOTE]
 > Before returning from these functions, you should modify the saved program counter. If it is left unchanged, the processor will try to re-execute the instruction that triggered the exception, re-entering the exception handler.
