@@ -42,7 +42,7 @@ Fields:
 #define VECTOR(handler, psr)
 ```
 
-Constructs an instance of `ivt_vector_t`.
+Constructs an instance of [`ivt_vector_t`](./ivt.h-header#ivt_vector_t-struct).
 
 ## `INTERRUPT_VECTORS()` macro
 ```c
@@ -59,8 +59,8 @@ INTERRUPT_VECTORS(
 
 Defines one or more application specific interrupts in the IVT. 
 
-Each argument of type `ivt_vector_t` (up to `INTERRUPT_COUNT` vectors) is placed in the IVT sequentially starting from index `EXCEPTION_COUNT`.
-The rest of the IVT is filled with `DEFAULT_VECTOR`.
+Each argument of type [`ivt_vector_t`](./ivt.h-header#ivt_vector_t-struct) (up to [`INTERRUPT_COUNT`](./ivt.h-header#INTERRUPT_COUNT-macro) vectors) is placed in the IVT sequentially starting from index `EXCEPTION_COUNT`.
+The rest of the IVT is filled with [`DEFAULT_VECTOR`](./ivt.h-header#DEFAULT_VECTOR-macro).
 
 > [!IMPORTANT] 
 > Must not be used more than once in the entire application.
