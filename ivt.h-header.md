@@ -59,8 +59,8 @@ INTERRUPT_VECTORS(
 
 Defines one or more application specific interrupts in the IVT. 
 
-Each argument of type [`ivt_vector_t`](./ivt.h-header#ivt_vector_t-struct) (up to [`INTERRUPT_COUNT`](./ivt.h-header#INTERRUPT_COUNT-macro) vectors) is placed in the IVT sequentially starting from index `EXCEPTION_COUNT`.
-The rest of the IVT is filled with [`DEFAULT_VECTOR`](./ivt.h-header#DEFAULT_VECTOR-macro).
+Each argument of type [`ivt_vector_t`](./ivt.h-header#ivt_vector_t-struct) (up to [`INTERRUPT_COUNT`](./ivt.h-header#interrupt_count-macro) vectors) is placed in the IVT sequentially starting from index [`EXCEPTION_COUNT`](./ivt.h-header#exception_count-macro).
+The rest of the IVT is filled with [`DEFAULT_VECTOR`](./ivt.h-header#default_vector-macro).
 
 > [!IMPORTANT] 
 > Must not be used more than once in the entire application.
