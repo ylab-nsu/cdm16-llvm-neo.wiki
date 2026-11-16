@@ -8,20 +8,20 @@ Macros for defining interrupt service routines and the interrupt vector table.
 ```c
 #define ISR
 ```
-Declares an interrupt service routine. The function must have the same signature as `isr_t`.
+Declares an interrupt service routine. The function must have the same signature as [`isr_t`](ivt.h-header#isr_t-type).
 
 > [!IMPORTANT] 
-> Each C function referenced in the interrupt vector table must be marked with `ISR`.
+> Each C function referenced in the interrupt vector table must be marked with [`ISR`](ivt.h-header#ISR-macro).
 
 ## `isr_t` type
 ```c
 typedef ISR void isr_t(context_t *context);
 ```
 
-The type of interrupt service routines. The parameter is a pointer to the saved processor context. See [`context_t`](register.h-header#context_t-struct).
+The type of interrupt service routines. The parameter is a pointer to the saved processor context. See [`context_t`](./register.h-header#context_t-struct).
 
 > [!NOTE]
-> You don't need to explicitly include `<cdm/register.h>` to use `context_t`. It is also defined in `<cdm/ivt.h>`.
+> You don't need to explicitly include [`<cdm/register.h>`](./register.h-header) to use [`context_t`](./register.h-header#context_t-struct). It is also defined in [`<cdm/ivt.h>`](ivt.h-header).
 
 ## `ivt_vector_t` struct
 ```c
