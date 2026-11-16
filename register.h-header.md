@@ -12,7 +12,7 @@ typedef unsigned int reg_t;
 Integer type that represents a value stored in a register.
 
 > [!NOTE]
-> Also defined in `<cdm/ivt.h>`.
+> Also defined in [`<cdm/ivt.h>`](./ivt.h-header).
 
 ## `psr_t` enum
 ```c
@@ -36,7 +36,7 @@ Variants:
 - `PS_INTERRUPT` - interrupt enable flag (`I`)
 
 > [!NOTE]
-> Also defined in `<cdm/ivt.h>`.
+> Also defined in [`<cdm/ivt.h>`](./ivt.h-header).
 
 ## `context_t` struct
 ```c
@@ -63,7 +63,7 @@ Fields:
 - `ps` - processor status register (PSR)
 
 > [!NOTE]
-> Also defined in `<cdm/ivt.h>`.
+> Also defined in [`<cdm/ivt.h>`](./ivt.h-header).
 
 ## `ldps()` function
 ```c
@@ -99,3 +99,25 @@ reg_t ldfp(void);
 ```
 Gets the value of the frame pointer register (`FP`). \
 Lowered into the `move fp, $rd` instruction.
+
+## `ldssp()` function
+```c
+reg_t ldssp(void);
+```
+
+> [!NOTE] 
+> Requires the [`cdm16e`](./ISA-extensions) ISA extension.
+
+Gets the value of the shadow stack pointer register (`SSP`). \
+Lowered into the `ldssp $rd` instruction.
+
+## `stssp()` function
+```c
+void stssp(reg_t value);
+```
+
+> [!NOTE] 
+> Requires the [`cdm16e`](./ISA-extensions) ISA extension.
+
+Sets the value of the shadow stack pointer register (`SSP`). \
+Lowered into the `stssp $rd` instruction.
