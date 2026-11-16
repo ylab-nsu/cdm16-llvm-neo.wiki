@@ -111,7 +111,7 @@ ASM_SOURCES := ivt.asm
 ## ELF target (`--target=cdm`)
 The steps are significantly simpler for the ELF target, because we do not need to redefine the entire IVT. Of course, you can still do this, but you will likely also need to replace the default linker script. See [[Default linker scripts]] and [Standard Library](Standard-library#3-crt0).
 
-Inside your `main.c` file (or any other C file), use the `INTERRUPT_VECTORS` macro from `<cdm/ivt.h>` as follows:
+Inside your `main.c` file (or any other C file), use the [`INTERRUPT_VECTORS`](./ivt.h-header#interrupt_vectors-macro) macro from [`<cdm/ivt.h>`](./ivt.h-header) as follows:
 ```c
 #include <cdm/ivt.h>
 
