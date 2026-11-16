@@ -129,7 +129,7 @@ int main(void) {
 The macro places the IVT entries sequentially starting at index 16. For more information, refer to the [API documentation](ivt.h-header#interrupt_vectors-macro)
 
 # Interrupt masking
-On the CDM-16, bit 15 (MSB) of the status register acts as the *interrupt enable bit*. When this bit is set, the processor handles hardware interrupts normally. When it is cleared, the processor holds hardware interrupts until the bit is set again. The default IVT on both targets (Cocas and ELF) has this bit unset in the reset vector, so you have to enable interrupts explicitly with the `int_enable` function from `<cdm/interrupt.h>`. This is done to prevent any ISRs from executing before the system has finished initializing.
+On the CDM-16, bit 15 (MSB) of the status register acts as the *interrupt enable bit*. When this bit is set, the processor handles hardware interrupts normally. When it is cleared, the processor holds hardware interrupts until the bit is set again. The default IVT on both targets (Cocas and ELF) has this bit unset in the reset vector, so you have to enable interrupts explicitly with the [`int_enable`](./interrupt.h-header) function from [`<cdm/interrupt.h>`](./interrupt.h-header#int_enable-function). This is done to prevent any ISRs from executing before the system has finished initializing.
 
 You can use the following pattern to protect [critical sections](https://en.wikipedia.org/wiki/Critical_section) in your program:
 ```c
