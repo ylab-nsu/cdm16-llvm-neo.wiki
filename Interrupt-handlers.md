@@ -17,7 +17,7 @@ The compiler reserves the first 16 IVT slots for the reset vector, base CDM-16 e
 # Defining an ISR
 Interrupt service routines have a special calling convention. They must save all of the caller's registers and return with a special instruction: `rti`. The C compiler provides a way to automatically use this calling convention for a function.
 
-Each ISR must be a function with a `void` return type with a single pointer parameter. Use the `ISR` macro from `<cdm/ivt.h>` to set the correct calling convention:
+Each ISR must be a function with a `void` return type with a single pointer parameter. Use the [`ISR`](./ivt.h-header#isr-macro) macro from [`<cdm/ivt.h>`](./ivt.h-header) to set the correct calling convention:
 ```c
 #include <cdm/ivt.h>
 
