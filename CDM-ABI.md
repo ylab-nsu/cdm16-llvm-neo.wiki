@@ -39,23 +39,25 @@
 - Floating point types use the bit representation specified by IEEE 754.
 
 # 2 Calling convention
-Register usage:
+Registers:
 - Caller-saved: `r0`, `r1`, `r2`, `r3`, processor status (PS);
 - Callee-saved: `r4`, `r5`, `r6`, `r7` (`fp`), stack pointer (SP).
+
+Caller-saved registers are used as to pass arguments to the callee, to return values to the caller, or as scratch registers (except PS, which is not used for anything, but is also not preserved by the callee). The set of caller-saved registers is fixed and does not change with the function signature.
 
 Parameters:
 - The first 4 GPRs (`r0`..`r3`) are used for passing function parameters.
   - Parameter order matches the numeric order of the registers.
 - If there are not enough registers, the words that don't fit are placed on the stack.
-  - The caller always reserves an 8-byte space at the top of the stack (`addsp -8`). This space if used by the callee for spilling register parameters if the function is variadic.
-  - The first word that doesn't fit is placed below the reserved bytes on the stack (`SP+8` from the caller's perspective). The next word is placed below the first one (at a higher address, since the stack grows downwards), etc.
+  - The caller always reserves an 8-byte space at the top of the stack (`addsp -8`). If the function is variadic, the callee uses it to spill the parameters passed in `r0`..`r3`. If the function is not variadic, the callee can use this area as scratch space.
+  - The first word that doesn't fit is placed below the reserved bytes on the stack (`SP+8` from the caller's perspective). Subsequent words are placed at progressively higher addresses (with a 2-byte increment). The stack grows downwards, so the caller must push the arguments in reverse order. If a variadic callee spills the register arguments to the reserved area, all arguments will be laid out contiguously in memory. 
   - If a parameter consists of multiple words, it can be split between registers and stack slots.
 - Scalar types are passed directly:
   - 1- and 2-byte  types are passed in one word (register or stack slot).
   - 4-byte types are passed in 2 consecutive words (low to high).
   - 8-byte types are passed in 4 consecutive words (low to high).
   - 16-byte types are passed in 8 consecutive words (low to high).
-- Aggregate types and unions are passed indirectly (by reference). The pointer must be aligned to the type's alignment. The callee must not modify the pointed-to data.
+- Aggregate types (e.g. structures) and unions are passed indirectly (by reference). The pointer must be aligned to the type's alignment. The callee must not modify the pointed-to data.
 
 Return values:
 - Scalar types with sizes ≤ 8 bytes and pointers are returned in `r0`..`r3` (low to high).
