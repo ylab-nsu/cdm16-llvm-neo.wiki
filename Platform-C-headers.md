@@ -1,8 +1,8 @@
 The toolchain includes a set of standard CDM-specific headers:
-- `<cdm/execution.h>` ([API reference](execution.h-header)) - processor execution control functions (halt, reset);
-- `<cdm/register.h>` ([API reference](register.h-header)) - access to special registers (`PSR`, `PC`, `SP`, `FP`);
-- `<cdm/interrupt.h>` ([API reference](interrupt.h-header)) - interrupt control functions (enable, disable, trigger, wait);
-- `<cdm/ivt.h>` ([API reference](ivt.h-header)) - IVT helpers (`ISR` specifier, IVT definition macro).
+- [`<cdm/execution.h>`](execution.h-header) - processor execution control functions (halt, reset);
+- [`<cdm/register.h>`](register.h-header) - access to special registers (`PSR`, `PC`, `SP`, `FP`);
+- [`<cdm/interrupt.h>`](interrupt.h-header) - interrupt control functions (enable, disable, trigger, wait);
+- [`<cdm/ivt.h>`](ivt.h-header) - IVT helpers (`ISR` specifier, IVT definition macro).
 
 These headers do not require any libraries, as they only contain preprocessor definitions and `inline` functions.
 
