@@ -39,7 +39,7 @@ The parameter is a pointer to the processor context saved on the stack. You can 
 The steps to add the ISR to the IVT vary depending on the target. See [[LLVM targets]].
 
 ## Cocas target (`--target=cdm-cocas`)
-Due to limitations of Cocas, it is impossible to extend the default IVT. We will have to replace it with our own IVT.
+Due to limitations of Cocas, it is not possible to extend the default IVT. We will have to replace it with our own IVT.
 
 To disable the default IVT, pass `-nostartfiles` to the linker. In our build system, we can use the `LDFLAGS` variable in the Makefile:
 ```Makefile
