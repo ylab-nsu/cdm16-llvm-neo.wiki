@@ -11,7 +11,8 @@ Macros for defining interrupt service routines and the interrupt vector table.
 Declares an interrupt service routine. The function must have the same signature as [`isr_t`](ivt.h-header#isr_t-type).
 
 > [!IMPORTANT] 
-> Each C function referenced in the interrupt vector table must be marked with [`ISR`](ivt.h-header#ISR-macro).
+> This macro must be used as a modifier for the signatures of all C functions referenced in the interrupt vector table.<br>
+> Example: `ISR void my_isr(context_t *context) { /* ... */ }`
 
 ## `isr_t` type
 ```c
