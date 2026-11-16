@@ -43,7 +43,7 @@ Registers:
 - Caller-saved: `r0`, `r1`, `r2`, `r3`, processor status (PS);
 - Callee-saved: `r4`, `r5`, `r6`, `r7` (`fp`), stack pointer (SP).
 
-Caller-saved registers are used as to pass arguments to the callee, to return values to the caller, or as scratch registers (except PS, which is not used for anything, but is also not preserved by the callee). The set of caller-saved registers is fixed and does not change with the function signature.
+Caller-saved registers are used as to pass arguments to the callee, to return values to the caller, or as scratch registers (except PS, which is not used for anything, but is also not preserved by the callee). The sets of callee-saved and caller-saved registers are fixed and do not change with the function signature.
 
 Parameters:
 - The first 4 GPRs (`r0`..`r3`) are used for passing function parameters.
