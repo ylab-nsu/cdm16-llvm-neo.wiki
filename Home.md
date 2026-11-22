@@ -30,4 +30,6 @@ The C compiler has the following notable features:
 Each of these features is covered in a separate page of this wiki.
 
 ### Rust compiler
+[Compiler](https://github.com/ylab-nsu/cdm16-rust) | [Runtime](https://github.com/aelsi2/cdm-rs) | [Example](https://github.com/aelsi2/cdm-paint-rs)
+
 In addition to the C compiler, there is also an experimental version of the Rust toolchain based on the CDM-16 LLVM backend. It is already working well enough to write non-trivial programs with relatively little friction. It is located in a separate GitHub repository: [`ylab-nsu/cdm16-rust`](https://github.com/ylab-nsu/cdm16-rust). The compiler supports a `no_std` environment, including `core` and `alloc`. A separate GitHub repository hosts a set of Rust crates inspired by [`rust-embedded`](https://github.com/rust-embedded/) made to simplify development for the CDM-16 platform: [`aelsi2/cdm-rs`](https://github.com/aelsi2/cdm-rs).
